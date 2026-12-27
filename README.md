@@ -21,7 +21,7 @@ Personal portfolio and consulting pitch for Cesar Augusto Nogueira — Principal
 
 ## Features
 
-- AI career assistant chatbot (xAI Grok / Groq Llama 3.3 via `/api/ask`)
+- AI career assistant chatbot (xAI Grok / Groq GPT-OSS 120B via `/api/ask`)
 - Contact form (Resend API via `/api/contact`)
 - Per-IP rate limiting on all API endpoints
 - Command palette (`⌘K`)
