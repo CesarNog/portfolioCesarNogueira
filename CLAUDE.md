@@ -103,7 +103,7 @@ client outcomes).
   (real delivery locations with lat/lon, period, context) with animated
   arcs/pulses from the Portugal hub.
 - `chatbot/assistant.tsx` — chat widget calling `app/api/ask/route.ts`, which
-  proxies to **Groq** (`llama-3.3-70b-versatile` by default) or **Grok**
+  proxies to **Groq** (`openai/gpt-oss-120b` by default) or **Grok**
   (`grok-3-mini`, if `GROK_API_KEY` set) with `KNOWLEDGE_BASE` as system
   context; rate-limited via `lib/rate-limit.ts`. `app/api/contact/route.ts`
   handles the contact form (also rate-limited).

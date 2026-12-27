@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     : "https://api.groq.com/openai/v1/chat/completions";
   const model = grokKey
     ? (process.env.GROK_MODEL || "grok-3-mini")
-    : (process.env.GROQ_MODEL || "llama-3.3-70b-versatile");
+    : (process.env.GROQ_MODEL || "openai/gpt-oss-120b");
 
   // No hardcoded `answer` here (unlike an earlier version of this branch):
   // that string was English-only and, being non-empty, would have skipped
@@ -57,7 +57,10 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         model,
         temperature: 0.4,
-        max_tokens: 320,
+        // Reasoning tokens share the max_tokens budget; 320 could leave content empty.
+        ...(model.startsWith("openai/gpt-oss-")
+          ? { max_tokens: 1024, reasoning_effort: "low" }
+          : { max_tokens: 320 }),
         messages: [
           { role: "system", content: buildSystemPrompt(lang) },
           { role: "user", content: question },
