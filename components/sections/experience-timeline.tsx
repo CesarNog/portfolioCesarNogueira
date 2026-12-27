@@ -44,7 +44,8 @@ export function ExperienceTimeline() {
         )}
 
         <ul className="space-y-3">
-          {experience.map((job, i) => {
+          {experience.map((source, i) => {
+            const job = { ...source, ...t.content?.experience[source.company] };
             const isOpen = open === i;
             return (
               <m.li

@@ -11,12 +11,12 @@ import { BlogShare } from "@/components/blog-share";
 import { BlogComments } from "@/components/blog-comments";
 
 export function BlogPostBody({ post }: { post: BlogPost }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const reduce = useReducedMotion();
   const relatedCaseStudy = projects.find((p) => p.id === post.relatedCaseStudyId);
   const url = `${siteConfig.url}/blog/${post.slug}`;
 
-  const date = new Date(post.publishedDate).toLocaleDateString("en-US", {
+  const date = new Date(post.publishedDate).toLocaleDateString(lang === "en" ? "en-US" : lang === "pt" ? "pt-BR" : lang, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -34,13 +34,13 @@ export function BlogPostBody({ post }: { post: BlogPost }) {
         <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
           {post.domainLabel}
         </span>
-        <h1 className="font-display mt-4 text-[clamp(2rem,4vw+0.5rem,3.25rem)] leading-[1.1] text-[var(--color-fg)] [text-wrap:balance]">
+        <h1 lang="en" className="font-display mt-4 text-[clamp(2rem,4vw+0.5rem,3.25rem)] leading-[1.1] text-[var(--color-fg)] [text-wrap:balance]">
           {post.title}
         </h1>
         <p className="mt-3 font-mono text-[13px] text-[var(--color-fg-subtle)]">
           {date} · {post.readMinutes} {t.blog.minRead}
         </p>
-        <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--color-fg-muted)] [text-wrap:pretty]">
+        <p lang="en" className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--color-fg-muted)] [text-wrap:pretty]">
           {post.dek}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-hairline)] pt-6">
@@ -50,7 +50,7 @@ export function BlogPostBody({ post }: { post: BlogPost }) {
       </Reveal>
 
       <Reveal delay={0.08}>
-        <div className="mt-10 max-w-2xl space-y-6 border-t border-[var(--color-hairline)] pt-10">
+        <div lang="en" className="mt-10 max-w-2xl space-y-6 border-t border-[var(--color-hairline)] pt-10">
           {post.body.map((paragraph, i) => (
             <p key={i} className="text-[17px] leading-[1.85] tracking-[-0.011em] text-[var(--color-fg-muted)] [text-wrap:pretty]">
               {paragraph}

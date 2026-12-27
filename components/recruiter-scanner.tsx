@@ -10,7 +10,7 @@ import { MatrixRain } from "@/components/ui/matrix-rain";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 // Structural facts only. All user-visible scan copy (facts, roles, skill labels,
-// scoring lines, prose) lives in lib/i18n.tsx under scanner.scan and is resolved
+// scoring lines, prose) lives in lib/locales under scanner.scan and is resolved
 // at render so every string ships in all five languages.
 
 const SKILLS = [

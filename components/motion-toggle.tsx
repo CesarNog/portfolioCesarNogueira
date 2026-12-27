@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useI18n } from "@/lib/i18n";
 
 const KEY = "force-reduce-motion";
 
 export function MotionToggle() {
+  const { t } = useI18n();
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -32,11 +34,10 @@ export function MotionToggle() {
       type="button"
       onClick={toggle}
       aria-pressed={reduced}
-      title={reduced ? "Enable animations" : "Reduce animations"}
       className="flex items-center gap-2 rounded-md border border-[var(--color-hairline)] px-3 py-1.5 font-mono text-[11px] text-[var(--color-fg-subtle)] transition-colors hover:border-[var(--color-hairline-strong)] hover:text-[var(--color-fg-muted)]"
     >
       <span className={`h-1.5 w-1.5 rounded-full ${reduced ? "bg-[var(--color-orange)]" : "bg-[var(--color-ok)]"}`} />
-      {reduced ? "motion off" : "motion on"}
+      {reduced ? t.ui.motionOff : t.ui.motionOn}
     </button>
   );
 }

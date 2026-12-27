@@ -46,11 +46,13 @@ client outcomes).
   (`siteConfig`, `stats`, `experience`, `certifications`, `galaxy`, `projects`,
   `finops`, `testimonials`, `faq`, `knowledgeBase`, `globalPresence`,
   `capabilities`). Edit domain data here, never inline in components —
-  localized UI copy lives separately in `lib/i18n.tsx` (below).
-- `lib/i18n.tsx` — full dictionary-based i18n (EN/PT-BR/ES/FR/ZH), `I18nProvider`
-  + `useI18n()`. No external i18n framework — plain object dictionaries per
-  language, ~2400 lines (this is the single biggest file in the repo; expect
-  merge conflicts here on parallel translation work).
+  localized copy lives in `lib/locales/` (below).
+- `lib/i18n.tsx` — `I18nProvider` + `useI18n()` (EN/PT-BR/ES/FR/ZH). Language
+  precedence: `?lang=` link, saved choice, browser language, English.
+- `lib/locales/{en,pt,es,fr,zh}.ts` — one plain dictionary per language, typed
+  by `types.ts`. Only `en` ships in the main bundle; the rest load on demand.
+  `content` holds translations of `site-config.ts` domain content: change a fact
+  there and update it in all four translations too.
 - `lib/motion.ts` — shared easing/duration tokens + `buttonPress` variant.
 - `hooks/use-typewriter.ts` — the hero name's character-by-character reveal.
 - `app/page.tsx` order: `SiteHeader` → `InfraCanvas` (background) → main[

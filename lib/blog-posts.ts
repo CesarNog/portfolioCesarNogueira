@@ -3,7 +3,7 @@
 // claims are introduced here: every fact used (team counts, schema-change
 // counts, availability figures, tool names) is already public on the
 // matching /case-studies/[relatedCaseStudyId] page. English-only for now:
-// unlike the short UI chrome (see lib/i18n.tsx `blog` namespace), full
+// unlike the short UI chrome (see lib/locales `blog` namespace), full
 // technical-essay translation is a deliberate fast-follow, not an oversight.
 
 export type BlogDomain = "architecture" | "platform" | "finops";
