@@ -10,7 +10,7 @@ import { useI18n } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
 import { ScanReticle } from "@/components/hero/scan-reticle";
 import { WebGLBoundary } from "@/components/hero/scene3d/webgl-boundary";
-import { SCENE } from "@/components/hero/scene3d/materials";
+import { SCENE } from "@/components/hero/scene3d/scene-config";
 
 const HeroCanvas = dynamic(
   () => import("@/components/hero/scene3d/HeroCanvas").then((m) => m.HeroCanvas),
@@ -117,7 +117,7 @@ export function IntroSequence() {
   const progressRef = useRef(0);
   const [overlayFit, setOverlayFit] = useState(1);
   const [siteReduced, setSiteReduced] = useState(false);
-  // The 3D scene has two deliberate material identities (materials.ts SCENE):
+  // The 3D scene has two deliberate material identities (scene-config.ts SCENE):
   // a glowing data-center void in dark, a crisp light-grey architecture-diagram
   // look in light. Default "dark" (this repo is dark-first and the Canvas is
   // client-only, so no SSR markup depends on it); a class-attribute observer
@@ -536,7 +536,10 @@ export function IntroSequence() {
             opacity: "calc(var(--rest-opacity) + (1 - var(--rest-opacity)) * var(--gsap-fade, 0))",
           } as React.CSSProperties}
         >
-          {!canvasFailed && (
+          {/* `mounted`: shouldReduce is only known after mount, and rendering
+              HeroCanvas before that would download three.js for visitors who
+              never see the scene. */}
+          {mounted && !canvasFailed && (
             <WebGLBoundary key={canvasKey}>
               <HeroCanvas
                 key={canvasKey}

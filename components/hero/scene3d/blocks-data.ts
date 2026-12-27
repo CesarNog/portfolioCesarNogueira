@@ -2,7 +2,7 @@
 // Math.random() here (or anywhere in the render path) so SSR and first
 // client paint agree; see IntroSequence's reduced-motion note for why.
 
-import type { Domain } from "./materials";
+import type { Domain } from "./scene-config";
 
 export type BlockDef = {
   /** Final locked position [x, y, z]. */

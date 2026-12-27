@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { CloudCore } from "./CloudCore";
-import { SCENE, type Theme } from "./materials";
+import { SCENE, type Theme } from "./scene-config";
 
 type HeroCanvasProps = {
   progressRef: React.MutableRefObject<number>;
@@ -29,7 +29,7 @@ type HeroCanvasProps = {
   onContextLost?: () => void;
   /**
    * Current site theme. The scene has two deliberate material/lighting
-   * identities (see materials.ts SCENE): a glowing data-center void in dark, a
+   * identities (see scene-config.ts SCENE): a glowing data-center void in dark, a
    * crisp light-grey architecture-diagram look in light. Flips live when the
    * visitor toggles the theme.
    */
@@ -82,7 +82,7 @@ export function HeroCanvas({ progressRef, active = true, onContextLost, theme = 
           the exact window and still applies) — verified by bisect with
           screenshots. The rim light below provides the edge definition
           instead, with none of the HDR-specular blowup risk. */}
-      {/* Lighting + bloom are theme-driven (materials.ts SCENE): dark leans on
+      {/* Lighting + bloom are theme-driven (scene-config.ts SCENE): dark leans on
           a strong rim + generous bloom to carve glowing edges from the void;
           light leans on high even ambient fill so the grey module tiles read
           as lit hardware, with a restrained rim/bloom so white doesn't haze. */}

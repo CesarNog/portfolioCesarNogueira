@@ -5,7 +5,8 @@ import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { BLOCKS, BOX_ARGS, scatterOffset } from "./blocks-data";
-import { chassisMaterial, accentMaterial, bezelMaterial, coreMaterial, SCENE, type Domain, type Theme } from "./materials";
+import { chassisMaterial, accentMaterial, bezelMaterial, coreMaterial } from "./materials";
+import { SCENE, type Domain, type Theme } from "./scene-config";
 
 function easeOutCubic(t: number) {
   return 1 - Math.pow(1 - t, 3);
