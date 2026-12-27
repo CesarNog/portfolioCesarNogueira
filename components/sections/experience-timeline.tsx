@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, m, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Section } from "@/components/sections/section";
 import { experience } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
@@ -43,7 +44,7 @@ export function ExperienceTimeline() {
           />
         )}
 
-        <ul className="space-y-3">
+        <ul key={reduce ? "static" : "motion"} className="space-y-3">
           {experience.map((job, i) => {
             const isOpen = open === i;
             return (

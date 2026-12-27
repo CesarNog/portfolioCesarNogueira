@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Section } from "@/components/sections/section";
 import { globalPresence } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";

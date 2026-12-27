@@ -1,7 +1,8 @@
 "use client";
 
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const W = 800;
 const H = 420;

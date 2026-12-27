@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { m, useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import { m, useMotionValue, useSpring } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 /** Wrap a button/link to give it a subtle magnetic pull toward the cursor. */
 export function Magnetic({

@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Section } from "@/components/sections/section";
 import { testimonials } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
@@ -16,7 +17,7 @@ export function Testimonials() {
       title={t.sections.testimonials.title}
     >
       {/* Editorial pull-quote layout — alternating indent, no card borders */}
-      <div className="space-y-0 divide-y divide-[var(--color-hairline)]">
+      <div key={reduce ? "static" : "motion"} className="space-y-0 divide-y divide-[var(--color-hairline)]">
         {testimonials.map((testimonial, i) => (
           <m.figure
             key={testimonial.name}

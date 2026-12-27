@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import Image from "next/image";
 import { useI18n } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
@@ -11,7 +12,7 @@ export function Story() {
 
   return (
     <section id="summary" className="scroll-mt-20 border-t border-[var(--color-hairline)] px-6 py-16 lg:py-28">
-      <div className="mx-auto max-w-5xl">
+      <div key={reduce ? "static" : "motion"} className="mx-auto max-w-5xl">
         {/* Pull quote — large editorial statement */}
         <m.blockquote
           initial={reduce ? false : { opacity: 0, y: 20 }}

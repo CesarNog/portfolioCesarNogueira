@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useMotionTemplate, useMotionValue, useReducedMotion } from "motion/react";
+import { m, useMotionTemplate, useMotionValue } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import type { HTMLAttributes, ReactNode } from "react";
 
 /**

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { siteConfig } from "@/lib/site-config";
 import { EASE } from "@/lib/motion";
 import { useI18n } from "@/lib/i18n";

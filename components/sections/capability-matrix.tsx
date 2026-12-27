@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Section } from "@/components/sections/section";
 import { capabilities } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
@@ -23,7 +24,7 @@ export function CapabilityMatrix() {
       intro={t.sections.capabilities.intro}
     >
       {/* Editorial skills table — no card borders, horizontal rows */}
-      <div className="divide-y divide-[var(--color-hairline)]">
+      <div key={reduce ? "static" : "motion"} className="divide-y divide-[var(--color-hairline)]">
         {capabilities.map((c, i) => (
           <m.div
             key={c.area}
