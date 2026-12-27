@@ -122,7 +122,7 @@ export function SiteHeader() {
 
       <header className="fixed inset-x-0 top-7 z-50 border-b border-[var(--color-hairline)] bg-[var(--color-surface-0)]/80 backdrop-blur-md">
         {/* Live variant 3 accepted: nav dim-siblings on hover */}
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
           <a href="#top" onClick={(e) => { e.preventDefault(); document.dispatchEvent(new Event("close-assistant")); scrollToSection("top"); }} className="flex shrink-0 items-center self-stretch gap-2.5 text-[var(--color-fg)] transition-opacity hover:opacity-80" aria-label="César A. Nogueira, home">
             <Logo size={24} className="text-[var(--color-fg)] shrink-0" />
             <span className="whitespace-nowrap font-ui text-[13px] font-semibold tracking-tight hidden lg:block">
@@ -221,7 +221,7 @@ export function SiteHeader() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-panel-bg bg-black/50 backdrop-blur-sm md:hidden"
               onClick={() => setMobileOpen(false)}
               aria-hidden
             />
@@ -235,7 +235,7 @@ export function SiteHeader() {
               animate={{ opacity: 1, x: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, x: "100%" }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 right-0 z-50 flex w-72 flex-col bg-[var(--color-surface-1)] shadow-2xl md:hidden"
+              className="fixed inset-y-0 right-0 z-panel flex w-72 flex-col bg-[var(--color-surface-1)] shadow-2xl md:hidden"
             >
               <div className="flex h-14 items-center justify-between border-b border-[var(--color-hairline)] px-6">
                 <span className="font-ui text-sm font-medium text-[var(--color-fg-muted)]">{t.palette.navigate}</span>

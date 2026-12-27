@@ -52,6 +52,16 @@
   --color-ok: #34d399;
 }
 
+/* Tailwind v4 has no --z-* theme namespace, so the scale above needs explicit
+   utilities; without them these classes silently compile to nothing. */
+@utility z-floating { z-index: var(--z-floating); }
+@utility z-panel-bg { z-index: var(--z-panel-bg); }
+@utility z-panel { z-index: var(--z-panel); }
+@utility z-palette { z-index: var(--z-palette); }
+@utility z-modal-bg { z-index: var(--z-modal-bg); }
+@utility z-modal { z-index: var(--z-modal); }
+@utility z-scanner { z-index: var(--z-scanner); }
+
 :root {
   --background: var(--color-surface-0);
   --foreground: var(--color-fg);
