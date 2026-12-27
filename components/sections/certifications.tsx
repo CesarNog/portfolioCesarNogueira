@@ -27,7 +27,7 @@ function AWSLogo({ size = 40 }: { size?: number }) {
   return (
     <svg width={size} height={size * 0.6} viewBox="0 0 100 60" fill="none" aria-label="Amazon Web Services" role="img">
       {/* AWS wordmark + smile */}
-      <text x="50" y="28" fontFamily="'Amazon Ember', 'Arial Black', sans-serif" fontSize="28" fontWeight="900" fill="#232F3E" textAnchor="middle" dominantBaseline="middle">AWS</text>
+      <text x="50" y="28" fontFamily="'Amazon Ember', 'Arial Black', sans-serif" fontSize="28" fontWeight="900" fill="var(--color-fg)" textAnchor="middle" dominantBaseline="middle">AWS</text>
       {/* Orange smile/swoosh */}
       <path d="M18 42 Q50 55 82 42" stroke="#FF9900" strokeWidth="4" fill="none" strokeLinecap="round"/>
       <polygon points="80,38 84,44 76,46" fill="#FF9900"/>
@@ -129,7 +129,7 @@ export function Certifications() {
                     </div>
                     <span
                       className="shrink-0 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
-                      style={{ backgroundColor: `${accent.bg}18`, color: accent.bg }}
+                      style={{ backgroundColor: `${accent.bg}18`, color: `color-mix(in oklab, ${accent.bg} 55%, var(--color-fg))` }}
                     >
                       {cat.items.length} {t.labels.verified}
                     </span>
@@ -158,7 +158,7 @@ export function Certifications() {
                           {"note" in it && it.note && (
                             <span
                               className="ml-2 rounded px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider"
-                              style={{ backgroundColor: `${accent.bg}15`, color: accent.bg }}
+                              style={{ backgroundColor: `${accent.bg}15`, color: `color-mix(in oklab, ${accent.bg} 55%, var(--color-fg))` }}
                             >
                               {it.note}
                             </span>

@@ -157,7 +157,7 @@ export function IdentityConsole() {
                   {t.hero.available}
                 </span>
                 {lastActive && (
-                  <span className="font-mono text-[9px] text-[var(--color-ok)]/50 tracking-wider hidden sm:inline" aria-hidden>
+                  <span className="font-mono text-[9px] text-[var(--color-ok)] tracking-wider hidden sm:inline" aria-hidden>
                     · {lastActive}
                   </span>
                 )}

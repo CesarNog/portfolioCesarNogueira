@@ -62,7 +62,7 @@ export function FinOps() {
               />
             </svg>
           </div>
-          <p className="mt-2 font-mono text-[10px] text-[var(--color-fg-subtle)] opacity-70">
+          <p className="mt-2 font-mono text-[10px] text-[var(--color-fg-subtle)]">
             {t.labels.finopsTrendDisclosure}
           </p>
           <div className="mt-4 grid grid-cols-3 gap-3">

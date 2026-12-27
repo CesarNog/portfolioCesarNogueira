@@ -368,7 +368,7 @@ export function RecruiterScanner() {
       role="dialog"
       aria-label="Candidate Evaluation — César A. Nogueira"
       aria-modal="true"
-      className="fixed inset-0 z-scanner flex flex-col overflow-hidden bg-black"
+      className="on-dark fixed inset-0 z-scanner flex flex-col overflow-hidden bg-black"
     >
       {/* Matrix digital-rain backdrop — full-screen during scan + analysis,
           brand-tinted, behind all content (which sits at z-10). */}

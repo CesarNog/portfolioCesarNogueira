@@ -34,9 +34,10 @@ colors:
   ink-primary-light: "#0b1118"
   ink-secondary-light: "#4a5663"
   ink-tertiary-light: "#616e7b"
-  accent-blue-light: "#1f6fe0"
-  accent-cyan-light: "#0e9aa3"
-  accent-orange-light: "#e0641b"
+  accent-blue-light: "#1b63cb"
+  accent-cyan-light: "#0a717a"
+  accent-orange-light: "#b0460c"
+  accent-green-light: "#06765a"
   # Note: deliberately NOT aliasing --background/--color-surface-0/--color-fg/
   # --color-blue/--color-hairline/etc. here even though driftguard flags them
   # as "not mapped" — those CSS variables are legitimately theme-reactive
@@ -162,14 +163,14 @@ This system explicitly rejects: SaaS landing-page templates (Webflow, Framer AI,
 Three accent colors with distinct domain roles, deployed deliberately against a near-void dark surface. Color appears only when it carries information.
 
 ### Primary
-- **Cloud Blue** (#3b82f6 / #1f6fe0 light): The architecture accent. Used for primary CTAs, active navigation states, link hovers, and GCP/cloud-architecture domain signals. The single most trusted color in the system.
-- **Availability Green** (#34d399): Reserved exclusively for "available now" signals, positive verdicts ("Proceed to Interview", "Strong Match"), and status indicators. Never used for decoration.
+- **Cloud Blue** (#3b82f6 / #1b63cb light): The architecture accent. Used for primary CTAs, active navigation states, link hovers, and GCP/cloud-architecture domain signals. The single most trusted color in the system.
+- **Availability Green** (#34d399 / #06765a light): Reserved exclusively for "available now" signals, positive verdicts ("Proceed to Interview", "Strong Match"), and status indicators. Never used for decoration.
 
 ### Secondary
-- **Infrastructure Cyan** (#22b8c4 / #0e9aa3 light): Platform engineering, DevOps, and data domain. Used for secondary accents, Kubernetes/platform capability signals, and "interview" decision verdicts.
+- **Infrastructure Cyan** (#22b8c4 / #0a717a light): Platform engineering, DevOps, and data domain. Used for secondary accents, Kubernetes/platform capability signals, and "interview" decision verdicts.
 
 ### Tertiary
-- **FinOps Orange** (#f59e5b / #e0641b light): Cost data, FinOps domain signals, and considerations/warnings. Appears on the FinOps capability card, spending metrics, and "risk consideration" states in the hiring scanner.
+- **FinOps Orange** (#f59e5b / #b0460c light): Cost data, FinOps domain signals, and considerations/warnings. Appears on the FinOps capability card, spending metrics, and "risk consideration" states in the hiring scanner.
 
 ### Neutral
 - **Void** (#08090c): Page background. So dark it reads as environment, not surface.
