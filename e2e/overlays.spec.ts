@@ -37,3 +37,38 @@ test("floating launchers step aside while scrolling down on phones", async ({ pa
   await page.evaluate(() => window.scrollTo({ top: 2800, behavior: "instant" }));
   await expect(launcher).toHaveCSS("opacity", "1");
 });
+
+test("every language is reachable from the mobile menu", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone-only layout");
+  await page.goto("/");
+  const drawer = page.locator("#mobile-nav");
+  await openWith(page, /open menu/i, drawer);
+  await drawer.locator("button[aria-haspopup='menu']").click();
+  const options = drawer.getByRole("menuitemradio");
+  await expect(options).toHaveCount(5);
+  for (const option of await options.all()) await expect(option).toBeInViewport({ ratio: 1 });
+});
+
+for (const lang of ["en", "pt", "es", "fr", "zh"]) {
+  test(`header fits at every desktop width in ${lang}`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "desktop layout");
+    await page.addInitScript((l) => localStorage.setItem("site-lang", l), lang);
+    for (const width of [768, 1024, 1280, 1536]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      await expect(page.locator("header a[href='#top']")).toBeVisible();
+      await page.waitForTimeout(500);
+      const { minGap, right } = await page.evaluate(() => {
+        const row = document.querySelector("header > div")!;
+        const boxes = [...row.querySelectorAll<HTMLElement>("nav a, :scope > a, :scope > div > *")]
+          .filter((el) => el.offsetWidth)
+          .map((el) => el.getBoundingClientRect())
+          .sort((a, b) => a.x - b.x);
+        const gaps = boxes.slice(1).map((b, i) => b.left - boxes[i].right);
+        return { minGap: Math.min(...gaps), right: boxes[boxes.length - 1].right };
+      });
+      expect(right, `controls on-screen at ${width}px`).toBeLessThanOrEqual(width);
+      expect(minGap, `no collisions at ${width}px`).toBeGreaterThanOrEqual(4);
+    }
+  });
+}
