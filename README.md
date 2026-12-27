@@ -21,7 +21,7 @@ Personal portfolio and consulting pitch for Cesar Augusto Nogueira — Principal
 
 ## Features
 
-- AI career assistant chatbot (xAI Grok / Groq Llama 3.3 via `/api/ask`)
+- AI career assistant chatbot (xAI Grok / Groq GPT-OSS 120B via `/api/ask`)
 - Contact form (Resend API via `/api/contact`)
 - Per-IP rate limiting on all API endpoints
 - Command palette (`⌘K`)
@@ -57,12 +57,12 @@ Set in Vercel dashboard (Project Settings → Environment variables):
 | Variable | Purpose |
 |----------|---------|
 | `GROK_API_KEY` | AI chatbot — primary (xAI Grok, `xai-...`) |
-| `GROQ_API_KEY` | AI chatbot — fallback (Groq / Llama 3.3) |
+| `GROQ_API_KEY` | AI chatbot — fallback (Groq / GPT-OSS 120B) |
 | `RESEND_API_KEY` | Contact form emails (`re_...`) |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID (optional — falls back to `G-SQR8VVTFEK`) |
 | `NEXT_PUBLIC_HOTJAR_ID` | Hotjar site ID (default: `173193`) |
 | `GROK_MODEL` | Override xAI model (default: `grok-3-mini`) |
-| `GROQ_MODEL` | Override Groq model (default: `llama-3.3-70b-versatile`) |
+| `GROQ_MODEL` | Override Groq model (default: `openai/gpt-oss-120b`) |
 
 ## Deploy
 
