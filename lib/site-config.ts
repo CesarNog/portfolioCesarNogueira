@@ -564,7 +564,7 @@ export const globalPresence = {
     {
       id: "pt", label: "Portugal", city: "Vila Real", lat: 41.3, lon: -7.74, hub: true,
       subtitle: "EU Delivery Hub",
-      context: "Home base and primary delivery node. Since 2022, through UP2CLOUD and Randstad Digital Portugal, delivering cloud, platform, DevOps and FinOps projects across Europe and internationally.",
+      context: "Home base and primary delivery node. Since 2022, delivering cloud, platform, DevOps and FinOps projects across Europe and internationally.",
       deliveryType: "Remote" as const,
       region: "europe" as const,
       period: "Since 2022",

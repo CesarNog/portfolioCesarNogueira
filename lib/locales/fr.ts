@@ -60,7 +60,7 @@ export const fr: Dict = {
       },
     },
     presence: {
-      pt: { label: "Portugal", subtitle: "Hub de livraison UE", period: "Depuis 2022", context: "Base principale et centre de livraison. Depuis 2022, via UP2CLOUD et Randstad Digital Portugal, il livre des projets cloud, plateforme, DevOps et FinOps en Europe et à l'international." },
+      pt: { label: "Portugal", subtitle: "Hub de livraison UE", period: "Depuis 2022", context: "Base principale et centre de livraison. Depuis 2022, il livre des projets cloud, plateforme, DevOps et FinOps en Europe et à l'international." },
       es: { label: "Espagne", subtitle: "Péninsule ibérique — À distance", period: "2019 – 2020", context: "Conseil à distance pour des banques et entreprises ibériques, dont Santander et AndBank." },
       nl: { label: "Pays-Bas", subtitle: "Clients cloud dans l'UE", period: "2020 – 2022", context: "Conseil cloud à distance pour des entreprises néerlandaises. Kubernetes, GKE et optimisation des coûts." },
       uk: { label: "Royaume-Uni", subtitle: "ZeroLight — Automobile", period: "2021 – 2022", context: "Ingénieur DevOps chez ZeroLight. Plateforme de visualisation 3D en temps réel sur AWS et GCP pour des OEM automobiles mondiaux." },

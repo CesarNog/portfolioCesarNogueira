@@ -60,7 +60,7 @@ export const zh: Dict = {
       },
     },
     presence: {
-      pt: { label: "葡萄牙", subtitle: "欧盟交付中心", period: "2022年至今", context: "主要基地与交付中心。自 2022 年起，通过 UP2CLOUD 和 Randstad Digital Portugal，在欧洲及全球交付云、平台、DevOps 与 FinOps 项目。" },
+      pt: { label: "葡萄牙", subtitle: "欧盟交付中心", period: "2022年至今", context: "主要基地与交付中心。自 2022 年起，在欧洲及全球交付云、平台、DevOps 与 FinOps 项目。" },
       es: { label: "西班牙", subtitle: "伊比利亚 — 远程", period: "2019 – 2020", context: "为伊比利亚地区的银行和企业客户提供远程咨询，包括 Santander 和 AndBank。" },
       nl: { label: "荷兰", subtitle: "欧盟云客户", period: "2020 – 2022", context: "为荷兰企业客户提供远程云咨询。Kubernetes、GKE、成本优化。" },
       uk: { label: "英国", subtitle: "ZeroLight — 汽车行业", period: "2021 – 2022", context: "ZeroLight DevOps 工程师。在 AWS 和 GCP 上为全球汽车 OEM 提供实时 3D 可视化平台。" },
