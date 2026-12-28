@@ -556,4 +556,56 @@ export const fr: Dict = {
     copied: "Copié !",
     comments: "Commentaires",
   },
+  connect: {
+    eyebrow: "Prêt pour les agents · MCP",
+    title: "Ce site parle MCP.",
+    intro: "Prêt pour les agents, et les humains sont aussi les bienvenus. Ajoutez ce portfolio comme connector : votre agent pourra évaluer le travail de César, vérifier sa disponibilité et demander un premier échange sur votre projet. Sans compte, sans authentification, sans inscription.",
+    endpointLabel: "Endpoint MCP",
+    copy: "Copier",
+    copied: "Copié",
+    copyPrompt: "Copier le prompt",
+    tools: {
+      get_resume: "CV structuré : poste, expérience, certifications, compétences et chiffres clés.",
+      list_case_studies: "Études de cas clients réelles, avec problème, architecture et résultat mesuré.",
+      check_availability: "Disponibilité actuelle, localisation, fuseau horaire et délai de réponse habituel.",
+      book_intro: "Envoie une demande d'échange sur un projet directement dans la boîte mail de César.",
+    },
+    tryAsking: "Essayez de demander à votre agent",
+    prompts: [
+      "Qu'est-ce que César a livré ? Fais-moi un résumé rapide de son expérience.",
+      "Montre-moi ses études de cas. Quels résultats a-t-il vraiment obtenus ?",
+      "Est-il disponible en ce moment pour un nouveau projet ?",
+      "J'aimerais organiser un premier appel avec lui. Peux-tu envoyer la demande pour moi ?",
+    ],
+    anyClient: "Cursor / tout client MCP",
+    steps: {
+      claude: [
+        "Ouvrez les paramètres de Claude → Connectors → Add custom connector.",
+        "Nommez-le « César » et collez l'URL ci-dessus.",
+        "Connectez-vous. Demandez ensuite : « qu'est-ce que César a livré ? »",
+      ],
+      chatgpt: [
+        "Settings → Apps & Connectors → developer mode → Create.",
+        "Collez l'URL ci-dessus et enregistrez.",
+        "Demandez à ChatGPT d'appeler get_resume ou book_intro.",
+      ],
+      kimi: [
+        "Ajoutez un serveur MCP streamable-HTTP (ou passez par les paramètres MCP de Kimi).",
+        "Collez l'URL ci-dessus.",
+        "Lancez tools/list pour voir les quatre tools.",
+      ],
+      other: [
+        "Ajoutez un serveur MCP streamable-HTTP.",
+        "Collez l'URL ci-dessus.",
+        "Lancez tools/list pour voir les quatre tools.",
+      ],
+    },
+    plainHttp: "Vous préférez le HTTP simple ?",
+    endpoints: {
+      resumeJson: "CV + études de cas, JSON",
+      resumeTxt: "CV, texte brut",
+      llms: "index pour LLM",
+      agents: "instructions pour agents",
+    },
+  },
 };

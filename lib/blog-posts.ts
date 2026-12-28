@@ -2,9 +2,8 @@
 // lesson already on record in `projects` (site-config.ts). No new client
 // claims are introduced here: every fact used (team counts, schema-change
 // counts, availability figures, tool names) is already public on the
-// matching /case-studies/[relatedCaseStudyId] page. English-only for now:
-// unlike the short UI chrome (see lib/locales `blog` namespace), full
-// technical-essay translation is a deliberate fast-follow, not an oversight.
+// matching /case-studies/[relatedCaseStudyId] page. Translations live in
+// lib/blog-locales: a new or edited post needs its four translations too.
 
 export type BlogDomain = "architecture" | "platform" | "finops";
 

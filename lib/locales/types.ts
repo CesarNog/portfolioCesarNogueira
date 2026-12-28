@@ -274,4 +274,20 @@ export type Dict = {
     copied: string;
     comments: string;
   };
+  connect: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    endpointLabel: string;
+    copy: string;
+    copied: string;
+    copyPrompt: string;
+    tools: { get_resume: string; list_case_studies: string; check_availability: string; book_intro: string };
+    tryAsking: string;
+    prompts: string[];
+    anyClient: string;
+    steps: { claude: string[]; chatgpt: string[]; kimi: string[]; other: string[] };
+    plainHttp: string;
+    endpoints: { resumeJson: string; resumeTxt: string; llms: string; agents: string };
+  };
 };

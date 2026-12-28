@@ -7,11 +7,13 @@ import { Reveal } from "@/components/reveal";
 import { siteConfig, projects } from "@/lib/site-config";
 import { DOMAIN_ACCENT_CLASS, type BlogPost } from "@/lib/blog-posts";
 import { useI18n } from "@/lib/i18n";
+import { useLocalizePost } from "@/lib/blog-i18n";
 import { BlogAuthor } from "@/components/blog-author";
 import { BlogShare } from "@/components/blog-share";
 import { BlogComments } from "@/components/blog-comments";
 
-export function BlogPostBody({ post }: { post: BlogPost }) {
+export function BlogPostBody({ post: source }: { post: BlogPost }) {
+  const post = useLocalizePost()(source);
   const { t, lang } = useI18n();
   const reduce = useReducedMotion();
   const relatedCaseStudy = projects.find((p) => p.id === post.relatedCaseStudyId);
@@ -35,13 +37,13 @@ export function BlogPostBody({ post }: { post: BlogPost }) {
         <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
           {post.domainLabel}
         </span>
-        <h1 lang="en" className="font-display mt-4 text-[clamp(2rem,4vw+0.5rem,3.25rem)] leading-[1.1] text-[var(--color-fg)] [text-wrap:balance]">
+        <h1 lang={post.textLang} className="font-display mt-4 text-[clamp(2rem,4vw+0.5rem,3.25rem)] leading-[1.1] text-[var(--color-fg)] [text-wrap:balance]">
           {post.title}
         </h1>
         <p className="mt-3 font-mono text-[13px] text-[var(--color-fg-subtle)]">
           {date} · {post.readMinutes} {t.blog.minRead}
         </p>
-        <p lang="en" className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--color-fg-muted)] [text-wrap:pretty]">
+        <p lang={post.textLang} className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--color-fg-muted)] [text-wrap:pretty]">
           {post.dek}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-hairline)] pt-6">
@@ -51,7 +53,7 @@ export function BlogPostBody({ post }: { post: BlogPost }) {
       </Reveal>
 
       <Reveal delay={0.08}>
-        <div lang="en" className="mt-10 max-w-2xl space-y-6 border-t border-[var(--color-hairline)] pt-10">
+        <div lang={post.textLang} className="mt-10 max-w-2xl space-y-6 border-t border-[var(--color-hairline)] pt-10">
           {post.body.map((paragraph, i) => (
             <p key={i} className="text-[17px] leading-[1.85] tracking-[-0.011em] text-[var(--color-fg-muted)] [text-wrap:pretty]">
               {paragraph}
@@ -64,10 +66,10 @@ export function BlogPostBody({ post }: { post: BlogPost }) {
         <Reveal delay={0.15}>
           <div className="mt-10 max-w-2xl rounded border border-[var(--accent)]/20 bg-[var(--accent)]/5 px-5 py-4">
             <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
-              {relatedCaseStudy.client}
+              {t.projects[relatedCaseStudy.id]?.client ?? relatedCaseStudy.client}
             </p>
             <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-fg-muted)] [text-wrap:pretty]">
-              {relatedCaseStudy.outcome}
+              {t.projects[relatedCaseStudy.id]?.outcome ?? relatedCaseStudy.outcome}
             </p>
             <Link
               href={`/case-studies/${relatedCaseStudy.id}`}
