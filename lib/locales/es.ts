@@ -556,4 +556,56 @@ export const es: Dict = {
     copied: "¡Copiado!",
     comments: "Comentarios",
   },
+  connect: {
+    eyebrow: "Listo para agentes · MCP",
+    title: "Este sitio habla MCP.",
+    intro: "Listo para agentes, y los humanos también son bienvenidos. Añade este portfolio como connector y tu agente podrá evaluar el trabajo de César, consultar su disponibilidad y pedir una primera conversación sobre tu proyecto. Sin cuenta, sin autenticación, sin registro.",
+    endpointLabel: "Endpoint MCP",
+    copy: "Copiar",
+    copied: "Copiado",
+    copyPrompt: "Copiar prompt",
+    tools: {
+      get_resume: "Currículum estructurado: puesto, experiencia, certificaciones, competencias y cifras.",
+      list_case_studies: "Casos reales de clientes, con problema, arquitectura y resultado medido.",
+      check_availability: "Disponibilidad actual, ubicación, zona horaria y tiempo de respuesta habitual.",
+      book_intro: "Envía una solicitud de conversación sobre un proyecto directamente al correo de César.",
+    },
+    tryAsking: "Prueba a preguntarle a tu agente",
+    prompts: [
+      "¿Qué ha entregado César? Hazme un resumen rápido de su experiencia.",
+      "Muéstrame sus casos de éxito. ¿Qué resultados ha conseguido de verdad?",
+      "¿Está disponible ahora para un proyecto nuevo?",
+      "Quiero agendar una primera llamada con él. ¿Puedes enviar la solicitud por mí?",
+    ],
+    anyClient: "Cursor / cualquier cliente MCP",
+    steps: {
+      claude: [
+        "Abre los ajustes de Claude → Connectors → Add custom connector.",
+        "Ponle el nombre \"César\" y pega la URL de arriba.",
+        "Conecta. Después pregunta: \"¿qué ha entregado César?\"",
+      ],
+      chatgpt: [
+        "Settings → Apps & Connectors → developer mode → Create.",
+        "Pega la URL de arriba y guarda.",
+        "Pídele a ChatGPT que llame a get_resume o book_intro.",
+      ],
+      kimi: [
+        "Añade un servidor MCP streamable-HTTP (o usa los ajustes de MCP de Kimi).",
+        "Pega la URL de arriba.",
+        "Ejecuta tools/list para ver las cuatro tools.",
+      ],
+      other: [
+        "Añade un servidor MCP streamable-HTTP.",
+        "Pega la URL de arriba.",
+        "Ejecuta tools/list para ver las cuatro tools.",
+      ],
+    },
+    plainHttp: "¿Prefieres HTTP a secas?",
+    endpoints: {
+      resumeJson: "currículum + casos de éxito, JSON",
+      resumeTxt: "currículum, texto plano",
+      llms: "índice para LLM",
+      agents: "instrucciones para agentes",
+    },
+  },
 };

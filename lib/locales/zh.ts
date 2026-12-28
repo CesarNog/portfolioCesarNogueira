@@ -556,4 +556,56 @@ export const zh: Dict = {
     copied: "已复制！",
     comments: "评论",
   },
+  connect: {
+    eyebrow: "面向智能体 · MCP",
+    title: "本站支持 MCP。",
+    intro: "为智能体准备，也欢迎人类访客。把这个作品集添加为 connector，您的智能体就能评估 César 的工作、查询档期，并预约一次项目沟通。无需账号、无需认证、无需注册。",
+    endpointLabel: "MCP 端点",
+    copy: "复制",
+    copied: "已复制",
+    copyPrompt: "复制提示词",
+    tools: {
+      get_resume: "结构化简历：职位、经历、认证、能力和关键数据。",
+      list_case_studies: "真实客户案例，包含问题、架构和可量化的成果。",
+      check_availability: "当前档期、所在地与时区，以及通常的回复时间。",
+      book_intro: "把项目沟通请求直接发送到 César 的邮箱。",
+    },
+    tryAsking: "试着问问您的智能体",
+    prompts: [
+      "César 交付过哪些项目？简要总结一下他的经历。",
+      "给我看看他的案例研究。他实际交付了哪些成果？",
+      "他现在可以接新项目吗？",
+      "我想和他约一次初步沟通，能帮我发送请求吗？",
+    ],
+    anyClient: "Cursor / 任意 MCP 客户端",
+    steps: {
+      claude: [
+        "打开 Claude 设置 → Connectors → Add custom connector。",
+        "命名为“César”，并粘贴上方的 URL。",
+        "完成连接，然后提问：“César 交付过哪些项目？”",
+      ],
+      chatgpt: [
+        "Settings → Apps & Connectors → developer mode → Create。",
+        "粘贴上方的 URL 并保存。",
+        "让 ChatGPT 调用 get_resume 或 book_intro。",
+      ],
+      kimi: [
+        "添加一个 streamable-HTTP MCP 服务器（或使用 Kimi 的 MCP 设置）。",
+        "粘贴上方的 URL。",
+        "运行 tools/list 查看四个工具。",
+      ],
+      other: [
+        "添加一个 streamable-HTTP MCP 服务器。",
+        "粘贴上方的 URL。",
+        "运行 tools/list 查看四个工具。",
+      ],
+    },
+    plainHttp: "更喜欢直接用 HTTP？",
+    endpoints: {
+      resumeJson: "简历 + 案例研究，JSON",
+      resumeTxt: "简历，纯文本",
+      llms: "LLM 索引",
+      agents: "智能体说明",
+    },
+  },
 };

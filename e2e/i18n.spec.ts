@@ -4,11 +4,23 @@ import { pt } from "../lib/locales/pt";
 import { es } from "../lib/locales/es";
 import { fr } from "../lib/locales/fr";
 import { zh } from "../lib/locales/zh";
+import { blogPosts } from "../lib/blog-posts";
+import { pt as ptBlog } from "../lib/blog-locales/pt";
+import { es as esBlog } from "../lib/blog-locales/es";
+import { fr as frBlog } from "../lib/blog-locales/fr";
+import { zh as zhBlog } from "../lib/blog-locales/zh";
 
 for (const [name, dict] of Object.entries({ pt, es, fr, zh })) {
   test(`${name} translates every role and location in site-config`, () => {
     expect(Object.keys(dict.content!.experience)).toEqual(experience.map((e) => e.company));
     expect(Object.keys(dict.content!.presence)).toEqual(globalPresence.markers.map((m) => m.id));
+  });
+}
+
+for (const [name, posts] of Object.entries({ pt: ptBlog, es: esBlog, fr: frBlog, zh: zhBlog })) {
+  test(`${name} translates every paragraph of every blog post`, () => {
+    expect(Object.keys(posts)).toEqual(blogPosts.map((p) => p.slug));
+    for (const post of blogPosts) expect(posts[post.slug].body, post.slug).toHaveLength(post.body.length);
   });
 }
 
@@ -43,4 +55,21 @@ test("?lang= opens the site in that language and sticks", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await page.goto("/case-studies");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
+});
+
+test("blog posts and /connect follow the chosen language", async ({ page }) => {
+  const [post] = blogPosts;
+  const translated = ptBlog[post.slug];
+
+  await page.goto("/blog?lang=pt");
+  await expect(page.locator("main")).toContainText(translated.title);
+
+  await page.goto(`/blog/${post.slug}`);
+  await expect(page.locator("h1")).toHaveText(translated.title);
+  await expect(page.locator("article")).toContainText(translated.body[0]);
+  await expect(page.locator("article [lang=en]")).toHaveCount(0);
+
+  await page.goto("/connect");
+  await expect(page.locator("h1")).toHaveText(pt.connect.title);
+  await expect(page.locator("main")).toContainText(pt.connect.steps.claude[1]);
 });

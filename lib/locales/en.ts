@@ -478,4 +478,56 @@ export const en: Dict = {
     copied: "Copied!",
     comments: "Comments",
   },
+  connect: {
+    eyebrow: "Agent-ready · MCP",
+    title: "This site speaks MCP.",
+    intro: "Agent-ready, humans welcome. Add this portfolio as a connector and your agent can evaluate César's work, check availability, and book a project intro — no account, auth or signup required.",
+    endpointLabel: "MCP Endpoint",
+    copy: "Copy",
+    copied: "Copied",
+    copyPrompt: "Copy prompt",
+    tools: {
+      get_resume: "Structured resume — role, experience, certifications, capabilities, stats.",
+      list_case_studies: "Real client case studies with problem, architecture and measured outcome.",
+      check_availability: "Current availability, location/timezone and typical response time.",
+      book_intro: "Send a project intro request straight to César's inbox.",
+    },
+    tryAsking: "Try asking your agent",
+    prompts: [
+      "What has César shipped? Give me a quick summary of his experience.",
+      "Show me his case studies — what outcomes has he actually delivered?",
+      "Is he available for a new project right now?",
+      "I'd like to book an intro call with him — can you send that for me?",
+    ],
+    anyClient: "Cursor / any MCP client",
+    steps: {
+      claude: [
+        "Open Claude settings → Connectors → Add custom connector.",
+        "Name it \"César\" and paste the URL above.",
+        "Connect. Then ask: \"what has César shipped?\"",
+      ],
+      chatgpt: [
+        "Settings → Apps & Connectors → developer mode → Create.",
+        "Paste the URL above and save.",
+        "Ask ChatGPT to call get_resume or book_intro.",
+      ],
+      kimi: [
+        "Add a streamable-HTTP MCP server (or paste the URL in Kimi's MCP settings).",
+        "Paste the URL above.",
+        "Run tools/list to see the four tools.",
+      ],
+      other: [
+        "Add a streamable-HTTP MCP server.",
+        "Paste the URL above.",
+        "Run tools/list to see the four tools.",
+      ],
+    },
+    plainHttp: "Prefer plain HTTP?",
+    endpoints: {
+      resumeJson: "resume + case studies, JSON",
+      resumeTxt: "resume, plain text",
+      llms: "LLM index",
+      agents: "agent instructions",
+    },
+  },
 };
