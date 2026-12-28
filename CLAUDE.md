@@ -38,7 +38,8 @@ client outcomes).
 - **Motion:** shared `EASE` / `DUR` / `buttonPress` tokens in `lib/motion.ts`.
   Global `MotionProvider` + a user-facing `MotionToggle` respects
   `prefers-reduced-motion` and lets visitors kill animation entirely.
-- **A11y:** semantic landmarks, focus-visible rings, reduced-motion branches
+- **A11y:** use `hooks/use-reduced-motion.ts`, never Motion's own `useReducedMotion`
+  (that one breaks hydration); semantic landmarks, focus-visible rings, reduced-motion branches
   render the same final content (no motion-only information).
 
 ## Architecture

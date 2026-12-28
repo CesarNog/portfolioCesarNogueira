@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { m, useMotionTemplate, useMotionValue, useSpring, useTransform } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { siteConfig, stats, cvByLang } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
 import { Counter } from "@/components/ui/counter";
@@ -99,7 +100,11 @@ export function IdentityConsole() {
   // the stagger once the visitor scrolls this section into view.
   const enter = (delay: number) =>
     reduce
-      ? {}
+      ? {
+          initial: false as const,
+          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+          transition: { duration: 0 },
+        }
       : {
           initial: { opacity: 0, y: 16, filter: "blur(6px)" },
           animate: entered
@@ -272,7 +277,7 @@ export function IdentityConsole() {
           className="relative hidden lg:block"
           aria-hidden
           style={{ perspective: 1200 }}
-          {...(reduce ? {} : {
+          {...(reduce ? { initial: false as const, animate: { opacity: 1, scale: 1 }, transition: { duration: 0 } } : {
             initial: { opacity: 0, scale: 1.03 },
             animate: entered ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.03 },
             transition: { duration: 1.1, delay: DELAYS.photo, ease: EASE.out },
@@ -287,7 +292,7 @@ export function IdentityConsole() {
             {...(!reduce && entered ? {
               animate: { y: [0, -8, 0] },
               transition: { duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1.3 },
-            } : {})}
+            } : { animate: { y: 0 }, transition: { duration: 0 } })}
           >
             <PortraitMatrix src="/portrait-bust.webp" alt={siteConfig.name} className="h-full w-full" focusY={0.5} />
           </m.div>
@@ -301,7 +306,7 @@ export function IdentityConsole() {
         href="#summary"
         aria-label="Scroll to next section"
         className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center justify-center text-[var(--color-fg-subtle)] transition-colors hover:text-[var(--color-fg)]"
-        {...(reduce ? {} : {
+        {...(reduce ? { initial: false as const, animate: { opacity: 1 }, transition: { duration: 0 } } : {
           initial: { opacity: 0 },
           animate: entered ? { opacity: 1 } : { opacity: 0 },
           transition: { duration: 0.6, delay: 1.4, ease: EASE.out },

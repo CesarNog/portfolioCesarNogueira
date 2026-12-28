@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { siteConfig } from "@/lib/site-config";
 import { EASE, DUR } from "@/lib/motion";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
@@ -133,7 +134,7 @@ export function ConnectBody() {
         };
 
   return (
-    <div>
+    <div key={reduce ? "static" : "motion"}>
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-blue)]">
         Agent-ready · MCP
       </p>

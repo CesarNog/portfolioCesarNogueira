@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Section } from "@/components/sections/section";
 import { finops } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
@@ -50,6 +51,7 @@ export function FinOps() {
               </defs>
               <polygon points={`0,100 ${pts} 100,100`} fill="url(#fill)" />
               <m.polyline
+                key={reduce ? "static" : "motion"}
                 points={pts}
                 fill="none"
                 stroke="var(--color-orange)"

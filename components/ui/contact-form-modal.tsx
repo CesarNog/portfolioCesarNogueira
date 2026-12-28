@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { siteConfig } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
 

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Reveal } from "@/components/reveal";
 import { siteConfig, projects } from "@/lib/site-config";
 import { DOMAIN_ACCENT_CLASS, type BlogPost } from "@/lib/blog-posts";
