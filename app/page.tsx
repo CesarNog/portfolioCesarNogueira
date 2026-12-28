@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { HashScroll } from "@/components/hash-scroll";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { IdentityConsole } from "@/components/hero/identity-console";
@@ -52,6 +53,7 @@ const Assistant = dynamic(
 export default function Home() {
   return (
     <>
+      <HashScroll />
       <InfraCanvas />
       <SiteHeader />
       <main>

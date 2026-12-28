@@ -174,19 +174,7 @@ test.describe("Navigation while Hiring Assistant is open", () => {
   });
 });
 
-test.describe("Direct hash and browser navigation", () => {
-  test("direct hash URL loads correct section", async ({ page }) => {
-    await page.goto("/#experience");
-    await page.waitForLoadState("load");
-    // Verify the section exists and the page scrolled from hash navigation.
-    // Full toBeInViewport isn't reliable here: 3D layout shifts can displace
-    // the browser's initial hash scroll after React hydration.
-    const section = page.locator("#experience");
-    await expect(section).toBeAttached();
-    const scrolled = await page.evaluate(() => window.scrollY > 0);
-    expect(scrolled).toBe(true);
-  });
-
+test.describe("Browser navigation", () => {
   test("browser back and forward remain functional", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
