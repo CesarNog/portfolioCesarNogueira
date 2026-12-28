@@ -42,3 +42,39 @@ jobs:
       - name: Lint
         if: steps.detect.outputs.found == 'true'
         run: npm run lint
+
+      # Other PRs are built by Vercel; Dependabot ones merge without anyone looking at the preview.
+      - name: Build
+        if: steps.detect.outputs.found == 'true' && github.actor == 'dependabot[bot]'
+        run: npm run build
+
+  dependabot-auto-merge:
+    name: Dependabot auto-merge
+    needs: type-check-and-lint
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.base.ref == 'master' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        id: metadata
+
+      - name: Merge minor and patch updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          DEPENDENCIES: ${{ steps.metadata.outputs.updated-dependencies-json }}
+        run: |
+          # Every dependency is checked: one with an unknown type (e.g. a removal) also needs review.
+          if ! jq -e 'length > 0 and all(.[]; .updateType == "version-update:semver-minor" or .updateType == "version-update:semver-patch")' <<< "$DEPENDENCIES"; then
+            echo "::notice::Major or unclassified update, left for manual review."
+            exit 0
+          fi
+          # Needs no branch protection: this job only starts after the jobs in "needs" pass.
+          gh pr merge --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
