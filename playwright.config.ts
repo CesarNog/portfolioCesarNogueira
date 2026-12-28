@@ -13,6 +13,8 @@ export default defineConfig({
       executablePath: process.env.PLAYWRIGHT_BROWSERS_PATH
         ? `${process.env.PLAYWRIGHT_BROWSERS_PATH}/chromium`
         : undefined,
+      // GA4 is always on, so test visits would be counted as real traffic.
+      args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"],
     },
   },
   projects: [
@@ -26,7 +28,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev",
+    command: process.env.CI ? "npm run start" : "npm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
