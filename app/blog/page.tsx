@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { blogPosts } from "@/lib/blog-posts";
 import { jsonLdScript } from "@/lib/json-ld";
+import { ogDefaults, twitterDefaults } from "@/lib/page-metadata";
 import { CaseStudyHeader } from "@/components/case-study-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BlogIndexBody } from "@/components/blog-index-body";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: `${siteConfig.url}/blog` },
   openGraph: {
+    ...ogDefaults,
     type: "website",
     url: `${siteConfig.url}/blog`,
     title: `${title} · ${siteConfig.name}`,
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
   },
   twitter: {
+    ...twitterDefaults,
     card: "summary_large_image",
     title: `${title} · ${siteConfig.name}`,
     description,

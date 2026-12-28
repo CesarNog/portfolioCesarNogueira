@@ -4,6 +4,7 @@ import { CaseStudyHeader } from "@/components/case-study-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ConnectBody } from "@/components/connect-body";
 import { jsonLdScript } from "@/lib/json-ld";
+import { ogDefaults, twitterDefaults } from "@/lib/page-metadata";
 
 const title = "Connect via MCP";
 const description =
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: `${siteConfig.url}/connect` },
   openGraph: {
+    ...ogDefaults,
     type: "website",
     url: `${siteConfig.url}/connect`,
     title: `${title} · ${siteConfig.name}`,
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
   },
   twitter: {
+    ...twitterDefaults,
     card: "summary_large_image",
     title: `${title} · ${siteConfig.name}`,
     description,

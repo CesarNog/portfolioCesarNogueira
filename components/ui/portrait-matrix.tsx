@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useTheme } from "next-themes";
 import { PORTRAIT_SRC } from "@/lib/images";
@@ -125,6 +126,7 @@ export function PortraitMatrix({
     let raf = 0;
     let last = 0;
     let ready = false;
+    let visible = false;
 
     const rnd = (n: number) => (Math.random() * n) | 0;
 
@@ -200,36 +202,54 @@ export function PortraitMatrix({
       raf = requestAnimationFrame(frame);
     };
 
+    // The hero mounts two of these (mobile and desktop, one display:none), and
+    // both would keep flickering for the whole visit without this gate.
+    const updateLoop = () => {
+      cancelAnimationFrame(raf);
+      if (ready && visible && !reduce) raf = requestAnimationFrame(frame);
+    };
+
     const onLoad = () => {
       sample();
-      if (!reduce) raf = requestAnimationFrame(frame);
+      updateLoop();
     };
 
     if (img.complete && img.naturalWidth) onLoad();
     else img.addEventListener("load", onLoad);
 
-    const ro = new ResizeObserver(() => sample());
+    const ro = new ResizeObserver(() => {
+      sample();
+      updateLoop();
+    });
     ro.observe(container);
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateLoop();
+    });
+    io.observe(container);
 
     return () => {
       cancelAnimationFrame(raf);
       img.removeEventListener("load", onLoad);
       ro.disconnect();
+      io.disconnect();
     };
   }, [isLight, reduce, src, zoom, focusX, focusY]);
 
   if (isLight) {
     return (
       <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
-        <img
+        <Image
           src={lightSrc}
           alt={alt}
-          className="h-full w-full object-cover"
+          fill
+          sizes="(min-width: 1024px) 52vw, 100vw"
+          className="object-cover"
           style={{
             objectPosition: `${focusX * 100}% ${focusY * 100}%`,
             transform: zoom !== 1 ? `scale(${zoom})` : undefined,
           }}
-          decoding="async"
           loading="eager"
           fetchPriority="high"
         />
