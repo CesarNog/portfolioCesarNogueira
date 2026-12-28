@@ -60,12 +60,12 @@ export const pt: Dict = {
       },
     },
     presence: {
-      pt: { label: "Portugal", subtitle: "Hub de entrega na UE", period: "Desde 2023", context: "Base principal e centro de entrega. Desde a mudança para Portugal em 2023, entrega projetos de cloud, plataforma, DevOps e FinOps na Europa e internacionalmente." },
-      es: { label: "Espanha", subtitle: "Península Ibérica — Remoto", period: "2016 – 2020", context: "Consultoria remota para bancos e empresas da Península Ibérica, incluindo Santander e AndBank." },
+      pt: { label: "Portugal", subtitle: "Hub de entrega na UE", period: "Desde 2022", context: "Base principal e centro de entrega. Desde 2022, entrega projetos de cloud, plataforma, DevOps e FinOps na Europa e internacionalmente." },
+      es: { label: "Espanha", subtitle: "Península Ibérica — Remoto", period: "2019 – 2020", context: "Consultoria remota para bancos e empresas da Península Ibérica, incluindo Santander e AndBank." },
       nl: { label: "Países Baixos", subtitle: "Clientes cloud na UE", period: "2020 – 2022", context: "Consultoria cloud remota para empresas holandesas. Kubernetes, GKE e otimização de custos." },
-      uk: { label: "Reino Unido", subtitle: "ZeroLight — Automotivo", period: "2021 – 2023", context: "Engenheiro cloud sênior na ZeroLight. Plataforma de visualização 3D em tempo real na AWS para OEMs automotivos globais." },
-      br: { label: "Brasil 🇧🇷", subtitle: "País de origem · Enterprise e banca", period: "2018 – 2021", context: "Onde nasci e comecei. Engenharia de plataforma para a LATAM Airlines e grandes bancos brasileiros (everis/NTT Data, CI&T). GCP, microsserviços, FinOps." },
-      us: { label: "Estados Unidos", subtitle: "Grupo de mídia", period: "2022 – 2024", context: "Infraestrutura cloud para um grande grupo de mídia dos EUA. Multi-cloud, CI/CD e observability em escala." },
+      uk: { label: "Reino Unido", subtitle: "ZeroLight — Automotivo", period: "2021 – 2022", context: "Engenheiro DevOps na ZeroLight. Plataforma de visualização 3D em tempo real na AWS e no GCP para OEMs automotivos globais." },
+      br: { label: "Brasil 🇧🇷", subtitle: "País de origem · Enterprise e banca", period: "2017 – 2021", context: "Onde nasci e comecei. Engenharia de plataforma para a LATAM Airlines e grandes bancos brasileiros (everis/NTT Data, CI&T). GCP, microsserviços, FinOps." },
+      us: { label: "Estados Unidos", subtitle: "Grupo de mídia", period: "2017 – 2019", context: "Plataforma de Big Data em tempo real para um grupo de mídia dos EUA, construída na CI&T. Apache Beam, Dataflow e BigQuery no Google Cloud." },
     },
     aiCapabilities: [
       { title: "Integrações LLM & Grok / OpenAI", desc: "Assistentes em produção e RAG sobre bases de conhecimento privadas." },

@@ -564,10 +564,10 @@ export const globalPresence = {
     {
       id: "pt", label: "Portugal", city: "Vila Real", lat: 41.3, lon: -7.74, hub: true,
       subtitle: "EU Delivery Hub",
-      context: "Home base and primary delivery node. Since relocating to Portugal in 2023, delivering cloud, platform, DevOps and FinOps projects across Europe and internationally.",
+      context: "Home base and primary delivery node. Since 2022, delivering cloud, platform, DevOps and FinOps projects across Europe and internationally.",
       deliveryType: "Remote" as const,
       region: "europe" as const,
-      period: "Since 2023",
+      period: "Since 2022",
     },
     {
       id: "es", label: "Spain", city: "Madrid / Barcelona", lat: 40.42, lon: -3.7, hub: false,
@@ -575,7 +575,7 @@ export const globalPresence = {
       context: "Remote advisory for Iberian banking and enterprise clients including Santander and AndBank.",
       deliveryType: "Remote" as const,
       region: "europe" as const,
-      period: "2016 – 2020",
+      period: "2019 – 2020",
     },
     {
       id: "nl", label: "Netherlands", city: "Amsterdam", lat: 52.37, lon: 4.9, hub: false,
@@ -588,10 +588,10 @@ export const globalPresence = {
     {
       id: "uk", label: "United Kingdom", city: "Newcastle", lat: 54.0, lon: -2.0, hub: false,
       subtitle: "ZeroLight — Automotive",
-      context: "Senior cloud engineer at ZeroLight. Real-time 3D visualisation platform on AWS for global automotive OEMs.",
+      context: "DevOps engineer at ZeroLight. Real-time 3D visualisation platform on AWS and GCP for global automotive OEMs.",
       deliveryType: "Remote" as const,
       region: "europe" as const,
-      period: "2021 – 2023",
+      period: "2021 – 2022",
     },
     {
       id: "br", label: "Brazil 🇧🇷", city: "São Paulo", lat: -23.55, lon: -46.63, hub: false,
@@ -599,15 +599,15 @@ export const globalPresence = {
       context: "Born and started here. Platform engineering for LATAM Airlines and major Brazilian banks (everis/NTT Data, CI&T). GCP, microservices, FinOps.",
       deliveryType: "Hybrid" as const,
       region: "americas" as const,
-      period: "2018 – 2021",
+      period: "2017 – 2021",
     },
     {
       id: "us", label: "United States", city: "New York / Remote", lat: 38.0, lon: -97.0, hub: false,
       subtitle: "Media Corporation",
-      context: "Cloud infrastructure for a major US media corporation. Multi-cloud, CI/CD, observability at scale.",
+      context: "Real-time Big Data platform for a US mass-media corporation, built at CI&T. Apache Beam, Dataflow and BigQuery on Google Cloud.",
       deliveryType: "Remote" as const,
       region: "americas" as const,
-      period: "2022 – 2024",
+      period: "2017 – 2019",
     },
   ],
   regions: [
