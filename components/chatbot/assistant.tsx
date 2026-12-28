@@ -360,7 +360,7 @@ export function Assistant() {
                           ref={isLastAssistant ? lastAnswerRef : undefined}
                           className={`max-w-[88%] rounded-xl px-4 py-3 text-sm leading-relaxed ${
                             isUser
-                              ? "bg-accent accent-blue text-white"
+                              ? "bg-[var(--color-button-primary)] text-white"
                               : "panel-2 text-[var(--color-fg)]"
                           }`}
                         >

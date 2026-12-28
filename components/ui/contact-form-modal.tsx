@@ -231,7 +231,7 @@ export function ContactFormModal({ open, onClose }: Props) {
 
                   <div className="space-y-1.5">
                     <label htmlFor="cf-subject" className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
-                      {c.formSubject} <span className="normal-case tracking-normal text-[var(--color-fg-subtle)] opacity-60">(optional)</span>
+                      {c.formSubject} <span className="normal-case tracking-normal text-[var(--color-fg-subtle)]">(optional)</span>
                     </label>
                     <input
                       id="cf-subject"
@@ -280,7 +280,7 @@ export function ContactFormModal({ open, onClose }: Props) {
                     <button
                       type="submit"
                       disabled={state === "sending"}
-                      className="bg-accent accent-blue inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                      className="bg-[var(--color-button-primary)] inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                     >
                       {state === "sending" ? (
                         <>

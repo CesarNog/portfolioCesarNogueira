@@ -96,9 +96,10 @@
   --ink-primary-light: #0b1118;
   --ink-secondary-light: #4a5663;
   --ink-tertiary-light: #616e7b;
-  --accent-blue-light: #1f6fe0;
-  --accent-cyan-light: #0e9aa3;
-  --accent-orange-light: #e0641b;
+  --accent-blue-light: #1b63cb;
+  --accent-cyan-light: #0a717a;
+  --accent-orange-light: #b0460c;
+  --accent-green-light: #06765a;
 
   /* DESIGN.md rounded token aliases */
   --rounded-none: 0px;
@@ -126,14 +127,33 @@
   --color-fg: #0b1118;
   --color-fg-muted: #4a5663;
   --color-fg-subtle: #616e7b; /* 4.87:1 on surface-1 ✓, 5.22:1 on white ✓ */
-  --color-blue: #1f6fe0;
-  --color-cyan: #0e9aa3;
-  --color-orange: #e0641b;
+  --color-blue: #1b63cb;
+  --color-cyan: #0a717a;
+  --color-orange: #b0460c;
+  --color-ok: #06765a; /* the dark-theme #34d399 is 1.92:1 on white */
   --color-hairline: rgba(0, 0, 0, 0.08);
   --color-hairline-strong: rgba(0, 0, 0, 0.14);
   --background: var(--color-surface-0);
   --foreground: var(--color-fg);
+}
 
+/* Surfaces that stay dark in both themes (the scanner overlay): re-pin the
+   tokens .light overrides, or its near-black text lands on black. */
+.on-dark {
+  --color-surface-0: var(--surface-void);
+  --color-surface-1: var(--surface-base);
+  --color-surface-2: var(--surface-raised);
+  --color-surface-3: var(--surface-overlay);
+  --color-fg: var(--ink-primary);
+  --color-fg-muted: var(--ink-secondary);
+  --color-fg-subtle: var(--ink-tertiary);
+  --color-blue: var(--accent-blue);
+  --color-cyan: var(--accent-cyan);
+  --color-orange: var(--accent-orange);
+  --color-ok: var(--accent-green);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  color: var(--color-fg);
 }
 
 * {
