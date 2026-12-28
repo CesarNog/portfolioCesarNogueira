@@ -97,11 +97,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geist.variable} ${geistMono.variable} ${interTight.variable} ${hanken.variable} tracking-tight-body antialiased`}
-        suppressHydrationWarning
-      >
+    // On <html>, not <body>: the @theme --font-* tokens resolve at :root and are invalid without these.
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} ${interTight.variable} ${hanken.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="tracking-tight-body antialiased" suppressHydrationWarning>
         {/* Tab visibility — pauses aurora/canvas when page hidden, saves battery */}
         <Script id="tab-visibility" strategy="afterInteractive">
           {`(function(){var b=document.body;document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-hidden',document.hidden);});})();`}

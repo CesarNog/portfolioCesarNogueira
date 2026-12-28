@@ -94,3 +94,8 @@ test("launchers return when a phone rotates to a wide viewport", async ({ page, 
   await page.setViewportSize({ width: 844, height: 844 });
   await expect(launcher).toHaveCSS("opacity", "1");
 });
+
+test("header uses the bundled font, not whatever the OS provides", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("header .font-ui").first()).toHaveCSS("font-family", /^"?Hanken Grotesk/);
+});
