@@ -60,12 +60,12 @@ export const es: Dict = {
       },
     },
     presence: {
-      pt: { label: "Portugal", subtitle: "Hub de entrega en la UE", period: "Desde 2023", context: "Base principal y centro de entrega. Desde su traslado a Portugal en 2023, entrega proyectos de cloud, plataforma, DevOps y FinOps en Europa e internacionalmente." },
-      es: { label: "España", subtitle: "Iberia — Remoto", period: "2016 – 2020", context: "Asesoría remota para banca y empresas de la península ibérica, entre ellas Santander y AndBank." },
+      pt: { label: "Portugal", subtitle: "Hub de entrega en la UE", period: "Desde 2022", context: "Base principal y centro de entrega. Desde 2022, a través de UP2CLOUD y Randstad Digital Portugal, entrega proyectos de cloud, plataforma, DevOps y FinOps en Europa e internacionalmente." },
+      es: { label: "España", subtitle: "Iberia — Remoto", period: "2019 – 2020", context: "Asesoría remota para banca y empresas de la península ibérica, entre ellas Santander y AndBank." },
       nl: { label: "Países Bajos", subtitle: "Clientes cloud en la UE", period: "2020 – 2022", context: "Asesoría cloud remota para empresas neerlandesas. Kubernetes, GKE y optimización de costes." },
-      uk: { label: "Reino Unido", subtitle: "ZeroLight — Automoción", period: "2021 – 2023", context: "Ingeniero cloud sénior en ZeroLight. Plataforma de visualización 3D en tiempo real en AWS para OEM globales de automoción." },
-      br: { label: "Brasil 🇧🇷", subtitle: "País de origen · Enterprise y banca", period: "2018 – 2021", context: "Donde nací y empecé. Ingeniería de plataforma para LATAM Airlines y grandes bancos brasileños (everis/NTT Data, CI&T). GCP, microservicios, FinOps." },
-      us: { label: "Estados Unidos", subtitle: "Grupo de medios", period: "2022 – 2024", context: "Infraestructura cloud para un gran grupo de medios de EE. UU. Multicloud, CI/CD y observabilidad a escala." },
+      uk: { label: "Reino Unido", subtitle: "ZeroLight — Automoción", period: "2021 – 2022", context: "Ingeniero DevOps en ZeroLight. Plataforma de visualización 3D en tiempo real en AWS y GCP para OEM globales de automoción." },
+      br: { label: "Brasil 🇧🇷", subtitle: "País de origen · Enterprise y banca", period: "2017 – 2021", context: "Donde nací y empecé. Ingeniería de plataforma para LATAM Airlines y grandes bancos brasileños (everis/NTT Data, CI&T). GCP, microservicios, FinOps." },
+      us: { label: "Estados Unidos", subtitle: "Grupo de medios", period: "2017 – 2019", context: "Plataforma de Big Data en tiempo real para un grupo de medios de EE. UU., construida en CI&T. Apache Beam, Dataflow y BigQuery en Google Cloud." },
     },
     aiCapabilities: [
       { title: "Integraciones LLM & Grok / OpenAI", desc: "Asistentes en producción y RAG sobre bases de conocimiento privadas." },

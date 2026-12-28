@@ -60,12 +60,12 @@ export const zh: Dict = {
       },
     },
     presence: {
-      pt: { label: "葡萄牙", subtitle: "欧盟交付中心", period: "2023年至今", context: "主要基地与交付中心。自 2023 年移居葡萄牙以来，在欧洲及全球交付云、平台、DevOps 与 FinOps 项目。" },
-      es: { label: "西班牙", subtitle: "伊比利亚 — 远程", period: "2016 – 2020", context: "为伊比利亚地区的银行和企业客户提供远程咨询，包括 Santander 和 AndBank。" },
+      pt: { label: "葡萄牙", subtitle: "欧盟交付中心", period: "2022年至今", context: "主要基地与交付中心。自 2022 年起，通过 UP2CLOUD 和 Randstad Digital Portugal，在欧洲及全球交付云、平台、DevOps 与 FinOps 项目。" },
+      es: { label: "西班牙", subtitle: "伊比利亚 — 远程", period: "2019 – 2020", context: "为伊比利亚地区的银行和企业客户提供远程咨询，包括 Santander 和 AndBank。" },
       nl: { label: "荷兰", subtitle: "欧盟云客户", period: "2020 – 2022", context: "为荷兰企业客户提供远程云咨询。Kubernetes、GKE、成本优化。" },
-      uk: { label: "英国", subtitle: "ZeroLight — 汽车行业", period: "2021 – 2023", context: "ZeroLight 高级云工程师。在 AWS 上为全球汽车 OEM 提供实时 3D 可视化平台。" },
-      br: { label: "巴西 🇧🇷", subtitle: "祖国 · 企业与银行", period: "2018 – 2021", context: "我出生和起步的地方。为 LATAM Airlines 和巴西大型银行提供平台工程（everis/NTT Data、CI&T）。GCP、微服务、FinOps。" },
-      us: { label: "美国", subtitle: "媒体集团", period: "2022 – 2024", context: "为美国大型媒体集团提供云基础设施。多云、CI/CD 与规模化可观测性。" },
+      uk: { label: "英国", subtitle: "ZeroLight — 汽车行业", period: "2021 – 2022", context: "ZeroLight DevOps 工程师。在 AWS 和 GCP 上为全球汽车 OEM 提供实时 3D 可视化平台。" },
+      br: { label: "巴西 🇧🇷", subtitle: "祖国 · 企业与银行", period: "2017 – 2021", context: "我出生和起步的地方。为 LATAM Airlines 和巴西大型银行提供平台工程（everis/NTT Data、CI&T）。GCP、微服务、FinOps。" },
+      us: { label: "美国", subtitle: "媒体集团", period: "2017 – 2019", context: "在 CI&T 为美国媒体集团构建的实时大数据平台。基于 Google Cloud 上的 Apache Beam、Dataflow 与 BigQuery。" },
     },
     aiCapabilities: [
       { title: "LLM 与 Grok / OpenAI 集成", desc: "生产级助手，以及基于私有知识库的 RAG。" },
