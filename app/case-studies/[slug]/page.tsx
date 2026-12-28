@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { siteConfig, projects } from "@/lib/site-config";
 import { jsonLdScript } from "@/lib/json-ld";
+import { ogDefaults, twitterDefaults } from "@/lib/page-metadata";
 import { CaseStudyHeader } from "@/components/case-study-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CaseStudyBody } from "@/components/case-study-body";
@@ -33,6 +34,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: url },
     openGraph: {
+      ...ogDefaults,
       type: "article",
       url,
       title,
@@ -40,6 +42,7 @@ export async function generateMetadata({
       images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
     },
     twitter: {
+      ...twitterDefaults,
       card: "summary_large_image",
       title,
       description,
@@ -71,7 +74,13 @@ export default async function CaseStudyPage({
         url,
         datePublished: publishedDate,
         dateModified: publishedDate,
-        author: { "@id": `${siteConfig.url}/#person` },
+        image: `${siteConfig.url}/opengraph-image`,
+        author: {
+          "@type": "Person",
+          "@id": `${siteConfig.url}/#person`,
+          name: siteConfig.name,
+          url: siteConfig.url,
+        },
         publisher: { "@id": `${siteConfig.url}/#organization` },
         about: project.category,
         mainEntityOfPage: url,

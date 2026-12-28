@@ -10,6 +10,7 @@ import { useI18n } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
 import { ScanReticle } from "@/components/hero/scan-reticle";
 import { WebGLBoundary } from "@/components/hero/scene3d/webgl-boundary";
+import { hasFastWebGL } from "@/components/hero/scene3d/webgl-support";
 import { SCENE } from "@/components/hero/scene3d/scene-config";
 
 const HeroCanvas = dynamic(
@@ -142,6 +143,10 @@ export function IntroSequence() {
   // layer and the scroll-scrubbed handoff into IdentityConsole are
   // completely independent of the canvas, so they keep working normally.
   const [canvasFailed, setCanvasFailed] = useState(false);
+  // Same commit as `mounted`, so three.js is never requested without a usable GPU.
+  useEffect(() => {
+    if (!hasFastWebGL()) setCanvasFailed(true);
+  }, []);
   // Bumped to force a full HeroCanvas + WebGLBoundary remount after a context
   // loss (see handleContextLost below) — a clean remount reinitializes WebGL
   // from scratch and is enough to recover the vast majority of real-world

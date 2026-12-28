@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
 import { blogPosts, getBlogPost } from "@/lib/blog-posts";
 import { jsonLdScript } from "@/lib/json-ld";
+import { ogDefaults, twitterDefaults } from "@/lib/page-metadata";
 import { CaseStudyHeader } from "@/components/case-study-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BlogPostBody } from "@/components/blog-post-body";
@@ -30,13 +31,17 @@ export async function generateMetadata({
     description: post.metaDescription,
     alternates: { canonical: url },
     openGraph: {
+      ...ogDefaults,
       type: "article",
+      publishedTime: post.publishedDate,
+      authors: [siteConfig.url],
       url,
       title,
       description: post.metaDescription,
       images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
+      ...twitterDefaults,
       card: "summary_large_image",
       title,
       description: post.metaDescription,
@@ -67,7 +72,13 @@ export default async function BlogPostPage({
         url,
         datePublished: post.publishedDate,
         dateModified: post.publishedDate,
-        author: { "@id": `${siteConfig.url}/#person` },
+        image: `${siteConfig.url}/opengraph-image`,
+        author: {
+          "@type": "Person",
+          "@id": `${siteConfig.url}/#person`,
+          name: siteConfig.name,
+          url: siteConfig.url,
+        },
         publisher: { "@id": `${siteConfig.url}/#organization` },
         about: post.domainLabel,
         mainEntityOfPage: url,
