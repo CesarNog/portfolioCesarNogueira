@@ -43,14 +43,45 @@ jobs:
         if: steps.detect.outputs.found == 'true'
         run: npm run lint
 
-      # Other PRs are built by Vercel; Dependabot ones merge without anyone looking at the preview.
+  e2e:
+    name: E2E
+    # A push to a PR branch also fires "push"; once per commit is enough.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
       - name: Build
-        if: steps.detect.outputs.found == 'true' && github.actor == 'dependabot[bot]'
         run: npm run build
+
+      - name: Run Playwright
+        run: npm run test:e2e
+
+      - name: Upload traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
 
   dependabot-auto-merge:
     name: Dependabot auto-merge
-    needs: type-check-and-lint
+    needs: [type-check-and-lint, e2e]
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.base.ref == 'master' &&

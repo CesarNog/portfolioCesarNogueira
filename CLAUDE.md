@@ -24,7 +24,8 @@ client outcomes).
 - Deployed to **Vercel** (full Next.js runtime, not a static export — `/api/ask`
   and `/api/contact` are real serverless routes). `npm run dev` →
   http://localhost:3000. `npm run build` must pass; `.github/workflows/ci.yml`
-  gates `type-check` + `lint` on every push/PR.
+  gates `type-check` + `lint` on every push/PR and runs the Playwright e2e suite
+  against a production build on every PR.
 - Data-viz libs: `react-force-graph-2d` (Cloud Galaxy node graph), `react-simple-maps`
   + `topojson-client` (Global Delivery Map).
 - `cmdk` powers the command palette (⌘K).
