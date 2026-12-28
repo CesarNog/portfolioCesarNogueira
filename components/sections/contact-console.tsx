@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { Section } from "@/components/sections/section";
 import { Magnetic } from "@/components/ui/magnetic";
 import { ContactFormModal } from "@/components/ui/contact-form-modal";
-import { siteConfig } from "@/lib/site-config";
+import { cvByLang, siteConfig } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
 
 export function ContactConsole() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [formOpen, setFormOpen] = useState(false);
 
   // Allow any component to open the contact form via custom event
@@ -22,7 +22,7 @@ export function ContactConsole() {
     { k: t.contact.rowLabels.email, v: siteConfig.links.email, action: () => setFormOpen(true) },
     { k: t.contact.rowLabels.linkedin, v: "in/CesarNog", href: siteConfig.links.linkedin },
     { k: t.contact.rowLabels.github, v: "@CesarNog", href: siteConfig.links.github },
-    { k: t.contact.rowLabels.location, v: siteConfig.location },
+    { k: t.contact.rowLabels.location, v: t.content?.location ?? siteConfig.location },
     { k: t.contact.rowLabels.responseTime, v: t.contact.responseTime },
   ];
 
@@ -111,7 +111,7 @@ export function ContactConsole() {
                   LinkedIn <span aria-hidden> ↗</span>
                 </a>
                 <a
-                  href={siteConfig.links.cv}
+                  href={cvByLang[lang] ?? siteConfig.links.cv}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Download CV (opens in new tab)"

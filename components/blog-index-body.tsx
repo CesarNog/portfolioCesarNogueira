@@ -28,10 +28,10 @@ export function BlogIndexBody() {
               <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
                 {post.domainLabel} · {post.readMinutes} {t.blog.minRead}
               </p>
-              <h2 className="mt-3 text-xl font-medium text-[var(--color-fg)] transition-colors group-hover:text-accent sm:text-2xl">
+              <h2 lang="en" className="mt-3 text-xl font-medium text-[var(--color-fg)] transition-colors group-hover:text-accent sm:text-2xl">
                 {post.title}
               </h2>
-              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[var(--color-fg-muted)]">
+              <p lang="en" className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[var(--color-fg-muted)]">
                 {post.dek}
               </p>
               <span className="mt-4 inline-block text-sm font-medium text-accent">

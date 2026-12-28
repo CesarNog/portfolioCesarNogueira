@@ -10,7 +10,7 @@ import { MatrixRain } from "@/components/ui/matrix-rain";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 // Structural facts only. All user-visible scan copy (facts, roles, skill labels,
-// scoring lines, prose) lives in lib/i18n.tsx under scanner.scan and is resolved
+// scoring lines, prose) lives in lib/locales under scanner.scan and is resolved
 // at render so every string ships in all five languages.
 
 const SKILLS = [
@@ -589,7 +589,7 @@ export function RecruiterScanner() {
           <p className="font-mono text-[9px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
             {phase === "scanning" && s.statusScanning}
             {phase === "analyzing" && `${s.statusAnalyzing.replace("{n}", String(skillsVisible.filter(Boolean).length)).replace("{total}", String(SKILLS.length))}`}
-            {phase === "report" && s.statusReport.replace("{total}", String(SKILLS.length))}
+            {phase === "report" && s.statusReport.replaceAll("{total}", String(SKILLS.length))}
           </p>
           <button type="button" onClick={close}
             className="font-mono text-[10px] text-[var(--color-fg-subtle)] transition-colors hover:text-[var(--color-fg)]">

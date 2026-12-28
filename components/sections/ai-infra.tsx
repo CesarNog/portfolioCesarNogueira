@@ -14,7 +14,7 @@ export function AiInfra() {
       intro={t.sections.ai.intro}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        {aiCapabilities.map((c, i) => (
+        {(t.content?.aiCapabilities ?? aiCapabilities).map((c, i) => (
           <Reveal key={c.title} delay={i * 0.05}>
             <div className="panel accent-cyan group h-full rounded-lg p-6 transition-colors hover:border-[var(--color-hairline-strong)]">
               <div className="flex items-start gap-3">

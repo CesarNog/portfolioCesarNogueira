@@ -66,7 +66,7 @@ export function FinOps() {
             {t.labels.finopsTrendDisclosure}
           </p>
           <div className="mt-4 grid grid-cols-3 gap-3">
-            {finops.metrics.slice(0, 3).map((metric) => (
+            {finops.metrics.slice(0, 3).map((metric, i) => (
               <div key={metric.label} className="panel-2 rounded-md p-3">
                 <p
                   className="font-display text-xl"
@@ -75,7 +75,7 @@ export function FinOps() {
                   {metric.value}
                 </p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-wide text-[var(--color-fg-subtle)]">
-                  {metric.label}
+                  {t.content?.finopsMetrics[i] ?? metric.label}
                 </p>
               </div>
             ))}
@@ -96,7 +96,7 @@ export function FinOps() {
                 <span className="font-mono text-[11px] text-[var(--color-fg-subtle)]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-sm text-[var(--color-fg)]">{p}</span>
+                <span className="text-sm text-[var(--color-fg)]">{t.content?.finopsPillars[i] ?? p}</span>
               </li>
             ))}
           </ul>

@@ -106,7 +106,7 @@ export function Projects() {
                     href={`/case-studies/${p.id}`}
                     className="inline-block text-sm font-medium text-[var(--color-blue)] transition-colors hover:opacity-80"
                   >
-                    Read the full case study →
+                    {t.caseStudies.readFull}
                   </Link>
                 </div>
               </m.article>

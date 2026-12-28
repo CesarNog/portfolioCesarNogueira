@@ -29,7 +29,7 @@ export function Trust() {
         className="grid grid-cols-2 gap-px overflow-hidden rounded-lg sm:grid-cols-3"
         style={{ background: "var(--color-hairline)" }}
       >
-        {trust.signals.map((s) => {
+        {trust.signals.map((s, i) => {
           const { prefix, value, suffix } = parseSignal(s.value);
           return (
             <div key={s.label} className="bg-[var(--color-surface-1)] px-6 py-7 text-center">
@@ -37,7 +37,7 @@ export function Trust() {
                 <Counter value={value} prefix={prefix} suffix={suffix} />
               </p>
               <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
-                {s.label}
+                {t.content?.trustSignals[i] ?? s.label}
               </p>
             </div>
           );
@@ -50,7 +50,7 @@ export function Trust() {
           <TrustRow label={t.labels.trustCompanies} items={trust.companies} />
         </Reveal>
         <Reveal delay={0.05}>
-          <TrustRow label={t.labels.trustIndustries} items={trust.industries} />
+          <TrustRow label={t.labels.trustIndustries} items={t.content?.industries ?? trust.industries} />
         </Reveal>
         <Reveal delay={0.1}>
           <TrustRow label={t.labels.trustClouds} items={trust.clouds} />

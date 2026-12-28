@@ -3,7 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { LANGS, useI18n } from "@/lib/i18n";
 
-export function LanguageSwitcher({ className = "" }: { className?: string }) {
+export function LanguageSwitcher({
+  className = "",
+  menuPosition = "right-0 top-full mt-1.5",
+}: {
+  className?: string;
+  menuPosition?: string;
+}) {
   const { lang, setLang } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -57,7 +63,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         <div
           role="menu"
           aria-label="Select language"
-          className="absolute right-0 top-full mt-1.5 min-w-[148px] overflow-hidden rounded-lg border border-[var(--color-hairline-strong)] bg-[var(--color-surface-1)] py-1 shadow-xl"
+          className={`absolute ${menuPosition} min-w-[180px] overflow-hidden rounded-lg border border-[var(--color-hairline-strong)] bg-[var(--color-surface-1)] py-1 shadow-xl`}
           style={{ zIndex: 200 }}
         >
           {LANGS.map((l) => {

@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Section } from "@/components/sections/section";
-import { experience } from "@/lib/site-config";
+import { experience as experienceSource } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
 import { EASE, DUR, cardHover } from "@/lib/motion";
 
 export function ExperienceTimeline() {
   const { t } = useI18n();
+  const experience = experienceSource.map((job) => ({ ...job, ...t.content?.experience[job.company] }));
   const reduce = useReducedMotion();
   const [open, setOpen] = useState<number | null>(0);
   const [mounted, setMounted] = useState(false);

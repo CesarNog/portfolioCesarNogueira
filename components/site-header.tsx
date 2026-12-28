@@ -56,6 +56,14 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
+  // The xl breakpoint hides the drawer with CSS only, which would leave the scroll lock on.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 80rem)");
+    const onChange = () => wide.matches && setMobileOpen(false);
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
+
   // Lock body scroll when mobile menu open.
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -115,22 +123,22 @@ export function SiteHeader() {
         href="#top"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-scanner focus:rounded focus:bg-[var(--color-button-primary)] focus:px-3 focus:py-2 focus:text-sm focus:text-white"
       >
-        Skip to content
+        {t.ui.skipToContent}
       </a>
 
       <TickerBar />
 
       <header className="fixed inset-x-0 top-7 z-50 border-b border-[var(--color-hairline)] bg-[var(--color-surface-0)]/80 backdrop-blur-md">
         {/* Live variant 3 accepted: nav dim-siblings on hover */}
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
           <a href="#top" onClick={(e) => { e.preventDefault(); document.dispatchEvent(new Event("close-assistant")); scrollToSection("top"); }} className="flex shrink-0 items-center self-stretch gap-2.5 text-[var(--color-fg)] transition-opacity hover:opacity-80" aria-label="César A. Nogueira, home">
             <Logo size={24} className="text-[var(--color-fg)] shrink-0" />
-            <span className="whitespace-nowrap font-ui text-[13px] font-semibold tracking-tight hidden lg:block">
+            <span className="whitespace-nowrap font-ui text-[13px] font-semibold tracking-tight hidden sm:block">
               César<span className="text-[var(--color-blue)]"> A.</span> Nogueira
             </span>
           </a>
-          <span className="hidden md:block h-4 w-px bg-[var(--color-hairline-strong)] mx-1.5" aria-hidden />
-          <nav aria-label="Main navigation" className="nav-hover-dim hidden items-center gap-4 lg:gap-5 md:flex">
+          {/* xl, not md: the longer languages push the controls off-screen below 1280px. */}
+          <nav aria-label="Main navigation" className="nav-hover-dim hidden items-center gap-3 xl:flex">
             {NAV.map((item) => (
               <a
                 key={item.href}
@@ -157,7 +165,7 @@ export function SiteHeader() {
             </Link>
           </nav>
           <div className="flex items-center gap-1.5">
-            <span className="group hidden lg:flex items-center gap-1.5 rounded-full border border-[var(--color-ok)]/30 bg-[var(--color-ok)]/8 px-2.5 py-1 mr-1 transition-[border-color] duration-200 hover:border-[var(--color-ok)]/60">
+            <span className="group hidden sm:flex items-center gap-1.5 rounded-full border border-[var(--color-ok)]/30 bg-[var(--color-ok)]/8 px-2.5 py-1 mr-1 transition-[border-color] duration-200 hover:border-[var(--color-ok)]/60">
               <span className="status-dot shrink-0" aria-hidden />
               <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-ok)]">{t.hero.available.split(" ")[0]}</span>
               <span className="overflow-hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-wider text-[var(--color-ok)] max-w-0 group-hover:max-w-[9rem] transition-[max-width] duration-300 ease-out opacity-0 group-hover:opacity-100">
@@ -177,7 +185,7 @@ export function SiteHeader() {
             </button>
             <Link
               href="/connect"
-              aria-label="Connect via MCP — for AI agents"
+              aria-label={t.ui.connectMcp}
               className="hidden items-center gap-1.5 rounded-md border border-[var(--color-cyan)]/30 px-2 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan)] transition-colors hover:border-[var(--color-cyan)]/60 hover:bg-[var(--color-cyan)]/10 lg:flex"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -195,7 +203,7 @@ export function SiteHeader() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
               onClick={() => setMobileOpen((o) => !o)}
-              className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-md border border-[var(--color-hairline)] transition-colors hover:border-[var(--color-hairline-strong)] md:hidden"
+              className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-md border border-[var(--color-hairline)] transition-colors hover:border-[var(--color-hairline-strong)] xl:hidden"
             >
               <m.span animate={mobileOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }} transition={{ duration: 0.2 }} className="block h-px w-4 bg-[var(--color-fg)]" />
               <m.span animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }} transition={{ duration: 0.15 }} className="block h-px w-4 bg-[var(--color-fg)]" />
@@ -221,7 +229,7 @@ export function SiteHeader() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-panel-bg bg-black/50 backdrop-blur-sm xl:hidden"
               onClick={() => setMobileOpen(false)}
               aria-hidden
             />
@@ -235,7 +243,7 @@ export function SiteHeader() {
               animate={{ opacity: 1, x: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, x: "100%" }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 right-0 z-50 flex w-72 flex-col bg-[var(--color-surface-1)] shadow-2xl md:hidden"
+              className="fixed inset-y-0 right-0 z-panel flex w-72 flex-col bg-[var(--color-surface-1)] shadow-2xl xl:hidden"
             >
               <div className="flex h-14 items-center justify-between border-b border-[var(--color-hairline)] px-6">
                 <span className="font-ui text-sm font-medium text-[var(--color-fg-muted)]">{t.palette.navigate}</span>
@@ -278,7 +286,7 @@ export function SiteHeader() {
                 </ul>
               </nav>
               <div className="space-y-3 border-t border-[var(--color-hairline)] p-4">
-                <LanguageSwitcher className="w-fit" />
+                <LanguageSwitcher className="w-fit" menuPosition="left-0 bottom-full mb-1.5" />
                 <button
                   type="button"
                   onClick={() => { setMobileOpen(false); openPalette(); }}
@@ -296,7 +304,7 @@ export function SiteHeader() {
                     <path d="M9 2v6M15 2v6M6 8h12l-1 5a5 5 0 0 1-10 0z" />
                     <path d="M12 19v3" />
                   </svg>
-                  Connect via MCP
+                  {t.ui.connectMcp}
                 </Link>
               </div>
             </m.div>
