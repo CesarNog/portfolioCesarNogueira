@@ -115,7 +115,7 @@ export function SiteHeader() {
         href="#top"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-scanner focus:rounded focus:bg-[var(--color-button-primary)] focus:px-3 focus:py-2 focus:text-sm focus:text-white"
       >
-        Skip to content
+        {t.ui.skipToContent}
       </a>
 
       <TickerBar />
@@ -177,7 +177,7 @@ export function SiteHeader() {
             </button>
             <Link
               href="/connect"
-              aria-label="Connect via MCP — for AI agents"
+              aria-label={t.ui.connectMcp}
               className="hidden items-center gap-1.5 rounded-md border border-[var(--color-cyan)]/30 px-2 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan)] transition-colors hover:border-[var(--color-cyan)]/60 hover:bg-[var(--color-cyan)]/10 lg:flex"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -296,7 +296,7 @@ export function SiteHeader() {
                     <path d="M9 2v6M15 2v6M6 8h12l-1 5a5 5 0 0 1-10 0z" />
                     <path d="M12 19v3" />
                   </svg>
-                  Connect via MCP
+                  {t.ui.connectMcp}
                 </Link>
               </div>
             </m.div>

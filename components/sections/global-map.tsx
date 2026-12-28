@@ -38,16 +38,21 @@ export function GlobalMap() {
   const [typeFilter, setTypeFilter]     = useState<DeliveryType>("all");
   const [activeId, setActiveId]         = useState<string | null>(null);
 
-  const hub = globalPresence.markers.find((m) => m.hub)!;
+  const markers = globalPresence.markers.map((marker) => ({
+    ...marker,
+    ...t.content?.presence[marker.id],
+  }));
+  const hub = markers.find((m) => m.hub)!;
 
-  const visibleMarkers = globalPresence.markers.filter((marker) => {
+  const visibleMarkers = markers.filter((marker) => {
     if (regionFilter !== "all" && marker.region !== regionFilter) return false;
     if (typeFilter !== "all" && marker.deliveryType !== typeFilter) return false;
     return true;
   });
 
+  const typeLabel = { Remote: t.labels.filterRemote, Hybrid: t.labels.filterHybrid };
   const activeMarker = activeId
-    ? (globalPresence.markers.find((m) => m.id === activeId) ?? hub)
+    ? (markers.find((m) => m.id === activeId) ?? hub)
     : hub;
 
   return (
@@ -120,7 +125,7 @@ export function GlobalMap() {
 
           {/* SVG map */}
           <MapChart
-            markers={globalPresence.markers}
+            markers={markers}
             visibleIds={visibleMarkers.map((m) => m.id)}
             activeId={activeId}
             hubId={hub.id}
@@ -146,7 +151,7 @@ export function GlobalMap() {
                 style={{ backgroundColor: markerColor(activeMarker) }}
               />
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
-                {activeMarker.hub ? t.labels.homeBase : activeMarker.deliveryType}
+                {activeMarker.hub ? t.labels.homeBase : typeLabel[activeMarker.deliveryType]}
               </span>
               <span className="ml-auto font-mono text-[10px] text-[var(--color-fg-subtle)]">
                 {activeMarker.period}
@@ -172,7 +177,7 @@ export function GlobalMap() {
 
           {/* Location navigation — compact rows */}
           <div className="panel overflow-hidden rounded-xl">
-            {globalPresence.markers.map((marker, i) => {
+            {markers.map((marker, i) => {
               const isVisible = visibleMarkers.some((v) => v.id === marker.id);
               const isActive  = activeId === marker.id || (!activeId && marker.hub);
               const color     = markerColor(marker);

@@ -1,10 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import { useI18n } from "@/lib/i18n";
 import { MotionToggle } from "@/components/motion-toggle";
 
 /** Shared footer — homepage and standalone sub-pages (case studies) both
  * use this so the site chrome stays consistent. */
 export function SiteFooter() {
+  const { t } = useI18n();
   return (
     <footer className="border-t border-[var(--color-hairline)] px-6 py-10">
       <div className="mx-auto flex max-w-5xl flex-col gap-4">
@@ -45,7 +49,7 @@ export function SiteFooter() {
                 affordance. */}
             <Link
               href="/connect"
-              aria-label="Connect via MCP — for AI agents"
+              aria-label={t.ui.connectMcp}
               className="flex items-center gap-1.5 rounded-md border border-[var(--color-cyan)]/30 px-2 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan)] transition-colors hover:border-[var(--color-cyan)]/60 hover:bg-[var(--color-cyan)]/10"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -62,7 +66,7 @@ export function SiteFooter() {
             nothing to be honest about since the stack is already fully
             documented in this repo's own CLAUDE.md — just surfacing it. */}
         <p className="font-mono text-[11px] text-[var(--color-fg-subtle)]">
-          Built with Next.js &middot; Tailwind CSS &middot; Motion &middot; Three.js
+          {t.ui.builtWith} Next.js &middot; Tailwind CSS &middot; Motion &middot; Three.js
         </p>
       </div>
     </footer>

@@ -60,7 +60,7 @@ export function CloudGalaxy() {
                   className="h-2.5 w-2.5 rounded-full"
                   style={{ background: ACCENT[g.accent] }}
                 />
-                <span className="text-sm text-[var(--color-fg)]">{g.label}</span>
+                <span className="text-sm text-[var(--color-fg)]">{t.content?.galaxyGroups[key] ?? g.label}</span>
               </span>
               <span className="font-mono text-[11px] text-[var(--color-fg-subtle)]">
                 {galaxy.filter((n) => n.group === key).length}

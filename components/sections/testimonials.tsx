@@ -27,7 +27,7 @@ export function Testimonials() {
             className={`py-12 ${i % 2 === 1 ? "lg:pl-16 xl:pl-24" : ""}`}
           >
             {/* Quote — large, editorial weight */}
-            <blockquote className="relative">
+            <blockquote lang="en" className="relative">
               {/* Decorative opening mark */}
               <span
                 className="absolute -top-6 -left-2 font-display text-7xl leading-none text-[var(--color-blue)]/25 select-none"
