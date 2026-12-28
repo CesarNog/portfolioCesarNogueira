@@ -72,3 +72,25 @@ for (const lang of ["en", "pt", "es", "fr", "zh"]) {
     }
   });
 }
+
+test("rotating to a wide screen with the menu open does not lock scrolling", async ({ page, isMobile }) => {
+  test.skip(isMobile, "resizes a desktop window");
+  await page.setViewportSize({ width: 1024, height: 1366 });
+  await page.goto("/");
+  await openWith(page, /open menu/i, page.locator("#mobile-nav"));
+  await expect(page.locator("body")).toHaveCSS("overflow-y", "hidden");
+  await page.setViewportSize({ width: 1366, height: 1024 });
+  await expect(page.locator("body")).not.toHaveCSS("overflow-y", "hidden");
+});
+
+test("launchers return when a phone rotates to a wide viewport", async ({ page, isMobile }) => {
+  test.skip(isMobile, "resizes a desktop window");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const launcher = page.getByRole("button", { name: /ask about/i, includeHidden: true });
+  await expect(launcher).toHaveCSS("opacity", "1");
+  await page.evaluate(() => window.scrollTo({ top: 3000, behavior: "instant" }));
+  await expect(launcher).toHaveCSS("opacity", "0");
+  await page.setViewportSize({ width: 844, height: 844 });
+  await expect(launcher).toHaveCSS("opacity", "1");
+});

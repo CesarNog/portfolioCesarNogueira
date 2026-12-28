@@ -56,6 +56,14 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
+  // The xl breakpoint hides the drawer with CSS only, which would leave the scroll lock on.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 80rem)");
+    const onChange = () => wide.matches && setMobileOpen(false);
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
+
   // Lock body scroll when mobile menu open.
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";

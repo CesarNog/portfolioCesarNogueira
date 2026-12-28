@@ -23,8 +23,13 @@ export function useLauncherHidden(panelOpen: boolean) {
       setScrollingDown(phone.matches && y > last);
       last = y;
     };
+    const onResize = () => !phone.matches && setScrollingDown(false);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    phone.addEventListener("change", onResize);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      phone.removeEventListener("change", onResize);
+    };
   }, []);
 
   return !panelOpen && (footerVisible || scrollingDown);
