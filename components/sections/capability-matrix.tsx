@@ -3,6 +3,7 @@
 import { m } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Section } from "@/components/sections/section";
+import { PlatformProduct } from "@/components/sections/platform-product";
 import { capabilities } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
 import { EASE, DUR } from "@/lib/motion";
@@ -23,6 +24,8 @@ export function CapabilityMatrix() {
       title={t.sections.capabilities.title}
       intro={t.sections.capabilities.intro}
     >
+      <PlatformProduct />
+
       {/* Editorial skills table — no card borders, horizontal rows */}
       <div key={reduce ? "static" : "motion"} className="divide-y divide-[var(--color-hairline)]">
         {capabilities.map((c, i) => (
@@ -45,7 +48,7 @@ export function CapabilityMatrix() {
               <div>
                 <p className="font-medium text-[var(--color-fg)]">{t.capabilities[i]?.area ?? c.area}</p>
                 <span
-                  className="mt-1 inline-block font-mono text-[10px] uppercase tracking-wider"
+                  className="mt-1 inline-block font-mono text-[11px] uppercase tracking-wider"
                   style={{ color: ACCENT[c.accent] }}
                 >
                   {t.capabilities[i]?.level ?? c.level}

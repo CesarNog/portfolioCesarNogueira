@@ -54,6 +54,12 @@ export const en: Dict = {
       intro:
         "Each case study follows the full arc: the challenge, the approach, the outcome, and what I learned from it.",
     },
+    "golden-path": {
+      label: "Platform Engineering",
+      title: "A golden path that ends with the bill",
+      intro:
+        "From commit to production on one paved road. The last step sends cost back to the team behind the change.",
+    },
     capabilities: {
       label: "Technical Depth",
       title: "Depth where it counts, no vanity metrics",
@@ -349,6 +355,27 @@ export const en: Dict = {
       lessons: "In regulated industries, observability is proof, not just tooling. Audit-ready dashboards and automated alerting built from day one made the difference between passing and failing compliance reviews.",
       metricLabel: "availability",
     },
+  },
+  goldenPath: {
+    loop: "Cost feedback informs the next commit",
+    toolsLabel: "Tools",
+    note: "A composite of tools and practices from several engagements, not a single client platform.",
+    steps: [
+      { name: "Commit", desc: "Every change starts as a reviewed commit. Policy-as-code and centralized secrets keep deployments repeatable and auditable.", link: "Case study: multi-cloud for banking and aviation" },
+      { name: "CI/CD", desc: "One pipeline builds, tests and ships. At Randstad Digital, the FinOps jobs themselves shipped through CloudBees.", link: "Case study: FinOps automation" },
+      { name: "IaC", desc: "Terraform and GitOps standardize provisioning across GCP, AWS and Azure, so environments are reproducible and reviewable.", link: "See it in the experience timeline" },
+      { name: "Kubernetes", desc: "GKE in production, with delivery automated through Jenkins and Spinnaker. Adoption came from training the teams that inherited the clusters.", link: "Field note: the cluster was the easy part" },
+      { name: "Observability", desc: "Dashboards, alerting and 24/7 on-call for regulated banking and aviation workloads at 99.9% availability.", link: "Case study: multi-cloud for banking and aviation" },
+      { name: "Cost feedback", desc: "Spend is tagged, attributed to a team and charged back automatically. Each team sees what it spends before it plans the next change.", link: "Case study: FinOps automation" },
+    ],
+  },
+  platformProduct: {
+    title: "The platform as a product",
+    items: [
+      { name: "Self-service", proof: "At CI&T, product managers and editors queried BigQuery through curated views instead of filing a ticket and waiting for an engineer.", link: "Case study: big data platform" },
+      { name: "Guardrails", proof: "Policy-as-code in the pipeline, secrets in HashiCorp Vault and one tagging taxonomy agreed by 12 platform teams.", link: "Case study: FinOps automation" },
+      { name: "Developer experience", proof: "120+ Accenture Interactive professionals trained to Google Cloud certification, so teams could trust the clusters they inherited.", link: "Field note: the cluster was the easy part" },
+    ],
   },
   capabilities: [
     { area: "Cloud Architecture",       level: "Principal",      note: "Multi-cloud across GCP, AWS, Azure & OCI for regulated enterprise." },

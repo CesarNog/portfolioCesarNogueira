@@ -132,6 +132,12 @@ export const fr: Dict = {
       intro:
         "Chaque étude de cas suit l'arc complet : le défi, l'approche, le résultat et ce que j'en ai appris.",
     },
+    "golden-path": {
+      label: "Ingénierie de Plateformes",
+      title: "Un golden path qui va jusqu'à la facture",
+      intro:
+        "Du commit à la production sur une seule voie balisée. La dernière étape renvoie le coût à l'équipe responsable du changement.",
+    },
     capabilities: {
       label: "Profondeur Technique",
       title: "Profondeur là où ça compte, sans métriques de vanité",
@@ -427,6 +433,27 @@ export const fr: Dict = {
       lessons: "Dans les secteurs réglementés, l'observabilité est une preuve, pas seulement un outil. Les tableaux de bord prêts pour audit et les alertes automatisées dès le premier jour ont fait la différence entre réussir et échouer les examens de conformité.",
       metricLabel: "disponibilité",
     },
+  },
+  goldenPath: {
+    loop: "Le cost feedback oriente le commit suivant",
+    toolsLabel: "Outils",
+    note: "Combinaison d'outils et de pratiques issus de plusieurs missions, et non la plateforme d'un seul client.",
+    steps: [
+      { name: "Commit", desc: "Chaque changement commence par un commit relu. Le policy-as-code et les secrets centralisés rendent les déploiements reproductibles et auditables.", link: "Étude de cas : multi-cloud pour la banque et l'aviation" },
+      { name: "CI/CD", desc: "Un seul pipeline compile, teste et livre. Chez Randstad Digital, les jobs FinOps eux-mêmes étaient livrés via CloudBees.", link: "Étude de cas : automatisation FinOps" },
+      { name: "IaC", desc: "Terraform et GitOps standardisent le provisionnement sur GCP, AWS et Azure, avec des environnements reproductibles et faciles à relire.", link: "Voir dans la chronologie d'expérience" },
+      { name: "Kubernetes", desc: "GKE en production, avec une livraison automatisée via Jenkins et Spinnaker. L'adoption est venue de la formation des équipes qui ont repris les clusters.", link: "Note de terrain : le cluster était la partie facile" },
+      { name: "Observability", desc: "Dashboards, alertes et astreinte 24/7 pour des workloads réglementés de la banque et de l'aviation, à 99,9 % de disponibilité.", link: "Étude de cas : multi-cloud pour la banque et l'aviation" },
+      { name: "Cost feedback", desc: "Les dépenses sont taguées, attribuées à une équipe et refacturées automatiquement. Chaque équipe voit ce qu'elle dépense avant de planifier le changement suivant.", link: "Étude de cas : automatisation FinOps" },
+    ],
+  },
+  platformProduct: {
+    title: "La plateforme comme produit",
+    items: [
+      { name: "Self-service", proof: "Chez CI&T, chefs de produit et éditeurs interrogeaient BigQuery via des vues préparées, sans ouvrir de ticket ni attendre un ingénieur.", link: "Étude de cas : plateforme big data" },
+      { name: "Guardrails", proof: "Policy-as-code dans le pipeline, secrets dans HashiCorp Vault et une taxonomie de tagging adoptée par 12 équipes plateforme.", link: "Étude de cas : automatisation FinOps" },
+      { name: "Developer experience", proof: "120+ professionnels d'Accenture Interactive formés jusqu'à la certification Google Cloud, pour que les équipes aient confiance dans les clusters repris.", link: "Note de terrain : le cluster était la partie facile" },
+    ],
   },
   capabilities: [
     { area: "Architecture Cloud",         level: "Principal",        note: "Multi-cloud sur GCP, AWS, Azure et OCI pour les entreprises réglementées." },

@@ -61,7 +61,7 @@ client outcomes).
 - `hooks/use-typewriter.ts` — the hero name's character-by-character reveal.
 - `app/page.tsx` order: `SiteHeader` → `InfraCanvas` (background) → main[
   `IntroSequence`, `IdentityConsole`, `Story`, `ExperienceTimeline`, `Projects`,
-  `Trust`, `GlobalMap`, `CapabilityMatrix`, `Certifications`, `CloudGalaxy`,
+  `GoldenPath`, `FinOps`, `Trust`, `GlobalMap`, `CapabilityMatrix`, `Certifications`, `CloudGalaxy`,
   `Testimonials`, `ContactConsole` ] → footer → `CommandPalette`,
   `RecruiterMode`, `Assistant` (chat widget, mounted last/lazily).
 

@@ -132,6 +132,12 @@ export const zh: Dict = {
       intro:
         "每个案例遵循完整叙事弧：挑战、方法、成果，以及我从中学到的东西。",
     },
+    "golden-path": {
+      label: "平台工程",
+      title: "一条直通账单的黄金路径",
+      intro:
+        "从提交到生产，只走一条铺好的路。最后一步把成本反馈给负责该变更的团队。",
+    },
     capabilities: {
       label: "技术深度",
       title: "深度聚焦关键领域，拒绝虚荣指标",
@@ -427,6 +433,27 @@ export const zh: Dict = {
       lessons: "在受监管行业，可观测性是证明，不仅仅是工具。从第一天起构建的审计就绪仪表板和自动告警，决定了能否通过合规性审查。",
       metricLabel: "可用性",
     },
+  },
+  goldenPath: {
+    loop: "成本反馈指导下一次提交",
+    toolsLabel: "工具",
+    note: "综合了多个项目中的工具与实践，并非某一客户的平台。",
+    steps: [
+      { name: "提交", desc: "每次变更都从经过评审的提交开始。Policy-as-code 与集中式密钥管理让部署可重复、可审计。", link: "案例：银行与航空多云架构" },
+      { name: "CI/CD", desc: "一条流水线完成构建、测试与交付。在 Randstad Digital，FinOps 任务本身也通过 CloudBees 交付。", link: "案例：FinOps 自动化" },
+      { name: "IaC", desc: "Terraform 与 GitOps 统一了 GCP、AWS 和 Azure 上的资源配置，环境可复现、可评审。", link: "在工作经历时间线中查看" },
+      { name: "Kubernetes", desc: "GKE 投入生产，并通过 Jenkins 和 Spinnaker 实现自动化交付。平台得以采用，靠的是培训接手集群的团队。", link: "实践笔记：集群只是容易的部分" },
+      { name: "可观测性", desc: "为受监管的银行与航空工作负载提供仪表盘、告警和 24/7 值班，可用性达 99.9%。", link: "案例：银行与航空多云架构" },
+      { name: "成本反馈", desc: "支出自动打标签、归属到团队并完成 chargeback。每个团队在规划下一次变更前，都能看到自己的支出。", link: "案例：FinOps 自动化" },
+    ],
+  },
+  platformProduct: {
+    title: "把平台当作产品",
+    items: [
+      { name: "自助服务", proof: "在 CI&T，产品经理和编辑通过精心整理的视图查询 BigQuery，无需提工单等待工程师。", link: "案例：大数据平台" },
+      { name: "护栏", proof: "流水线中的 policy-as-code、HashiCorp Vault 中的密钥，以及 12 个平台团队共同认可的一套标签分类体系。", link: "案例：FinOps 自动化" },
+      { name: "开发者体验", proof: "培训 120+ 名 Accenture Interactive 专业人员取得 Google Cloud 认证，让团队信任自己接手的集群。", link: "实践笔记：集群只是容易的部分" },
+    ],
   },
   capabilities: [
     { area: "云架构",         level: "首席级",    note: "在GCP、AWS、Azure和OCI上为受监管企业提供多云架构。" },

@@ -178,6 +178,16 @@ export type Dict = {
     lessons: string;
     metricLabel: string;
   }>;
+  goldenPath: {
+    loop: string;
+    toolsLabel: string;
+    note: string;
+    steps: { name: string; desc: string; link: string }[];
+  };
+  platformProduct: {
+    title: string;
+    items: { name: string; proof: string; link: string }[];
+  };
   capabilities: Array<{ area: string; level: string; note: string }>;
   scanner: {
     triggerLabel: string;
