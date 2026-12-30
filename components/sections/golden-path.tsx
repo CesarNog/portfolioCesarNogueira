@@ -32,7 +32,7 @@ export function GoldenPath() {
             <LoopArrow className="absolute -bottom-1 -left-[7px]" />
           </div>
         </div>
-        <p className="mb-5 text-sm font-medium text-[var(--color-orange)] @3xl:mb-0 @3xl:-mt-[3.1rem] @3xl:pb-8 @3xl:text-center">
+        <p className="relative mb-5 text-sm font-medium text-[var(--color-orange)] @3xl:mb-0 @3xl:-mt-[3.1rem] @3xl:pb-8 @3xl:text-center">
           <span className="@3xl:bg-[var(--color-surface-0)] @3xl:px-3">{g.loop}</span>
         </p>
 
