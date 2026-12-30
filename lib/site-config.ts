@@ -348,6 +348,23 @@ export const aiCapabilities = [
   { title: "Automation & Agents", desc: "AI-driven ops, cost anomaly detection and workflow automation." },
 ];
 
+/** Golden path steps, in order. Copy lives in lib/locales (`goldenPath`). */
+export const goldenPath = [
+  { id: "commit", tools: ["OPA", "Checkov", "HashiCorp Vault"], href: "/case-studies/banking-cloud" },
+  { id: "cicd", tools: ["GitHub Actions", "GitLab CI", "CloudBees", "Jenkins", "Spinnaker"], href: "/case-studies/finops-automation" },
+  { id: "iac", tools: ["Terraform", "Terragrunt", "Ansible"], href: "/#experience" },
+  { id: "kubernetes", tools: ["GKE", "EKS", "AKS", "Helm", "Argo CD"], href: "/blog/platform-adoption-is-a-training-problem" },
+  { id: "observability", tools: ["New Relic", "Grafana", "Prometheus", "PagerDuty", "StackStorm"], href: "/case-studies/banking-cloud" },
+  { id: "cost", tools: ["CloudHealth", "Cloud Billing APIs", "BigQuery", "Python"], href: "/case-studies/finops-automation" },
+];
+
+/** Platform-as-a-product proof points. Copy lives in lib/locales (`platformProduct`). */
+export const platformProduct = [
+  { id: "self-service", href: "/case-studies/bigdata-platform" },
+  { id: "guardrails", href: "/case-studies/finops-automation" },
+  { id: "developer-experience", href: "/blog/platform-adoption-is-a-training-problem" },
+];
+
 export const testimonials = [
   {
     name: "Lucas Arruda",

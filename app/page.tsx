@@ -23,6 +23,9 @@ const IntroSequence = dynamic(
 );
 
 // Below-fold sections — split into separate JS chunks, load after first paint
+const GoldenPath = dynamic(
+  () => import("@/components/sections/golden-path").then(m => m.GoldenPath)
+);
 const FinOps = dynamic(
   () => import("@/components/sections/finops").then(m => m.FinOps)
 );
@@ -62,6 +65,7 @@ export default function Home() {
         <Story />
         <ExperienceTimeline />
         <Projects />
+        <GoldenPath />
         <FinOps />
         <Trust />
         <GlobalMap />
