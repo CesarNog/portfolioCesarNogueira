@@ -16,3 +16,13 @@ for (const [lang, dict] of Object.entries({ en, pt, es, fr, zh })) {
     await expect(page.locator("#top")).toContainText(dict.hero.roleLine);
   });
 }
+
+test("the hero role is visible without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  const role = page.locator("#top").getByText(en.hero.roleLine);
+  await expect(role).toBeVisible();
+  await expect(role).toHaveCSS("opacity", "1");
+  await context.close();
+});

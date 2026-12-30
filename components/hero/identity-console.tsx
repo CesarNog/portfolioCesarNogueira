@@ -186,12 +186,10 @@ export function IdentityConsole() {
                 </span>
               </m.h1>
 
-              <m.p
-                {...enter(DELAYS.desc)}
-                className="mt-5 text-[1.0625rem] font-medium leading-[1.4] text-[var(--color-fg)] [text-wrap:balance] sm:text-lg"
-              >
+              {/* Not animated: the role must be readable before (or without) JS. */}
+              <p className="mt-5 text-[1.0625rem] font-medium leading-[1.4] text-[var(--color-fg)] [text-wrap:balance] sm:text-lg">
                 {t.hero.roleLine}
-              </m.p>
+              </p>
 
               {/* One-liner */}
               <m.p
