@@ -5,6 +5,7 @@ import { m } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Section } from "@/components/sections/section";
 import { Reveal } from "@/components/reveal";
+import { ArchitectureFlowSummary } from "@/components/architecture-flow";
 import { projects } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
 import { cardHover } from "@/lib/motion";
@@ -38,15 +39,15 @@ export function Projects() {
               <m.article
                 data-recruiter-highlight
                 whileHover={reduce ? undefined : cardHover}
-                className="panel card-shine card-glow grid gap-8 rounded-xl p-8 md:grid-cols-[1fr_2fr]"
+                className={`accent-${p.accent} panel card-shine card-glow grid gap-8 rounded-xl p-8 md:grid-cols-[1fr_2fr]`}
               >
                 {/* Left: metric + title */}
                 <div className="flex flex-col justify-between gap-6">
                   <div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-blue)]">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
                       {category}
                     </span>
-                    <p className="font-display mt-4 text-5xl text-[var(--color-fg)]">{p.metric}</p>
+                    <p className="font-display mt-4 text-5xl text-accent">{p.metric}</p>
                     <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
                       {metricLabel}
                     </p>
@@ -65,6 +66,8 @@ export function Projects() {
                     <Field label={t.labels.problem} value={problem} />
                     <Field label={t.labels.architecture} value={architecture} />
                   </div>
+
+                  <ArchitectureFlowSummary projectId={p.id} />
 
                   <div className="border-t border-[var(--color-hairline)] pt-5">
                     <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-ok)]">
@@ -105,7 +108,7 @@ export function Projects() {
 
                   <Link
                     href={`/case-studies/${p.id}`}
-                    className="inline-block text-sm font-medium text-[var(--color-blue)] transition-colors hover:opacity-80"
+                    className="inline-block text-sm font-medium text-accent transition-colors hover:underline"
                   >
                     {t.caseStudies.readFull}
                   </Link>

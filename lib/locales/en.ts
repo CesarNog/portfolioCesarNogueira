@@ -503,7 +503,42 @@ export const en: Dict = {
       "consultant": ["Founder and principal of UP2CLOUD — B2B cloud consultancy (2022–present)", "International delivery: Portugal, Spain, Netherlands, UK, Brazil, US clients", "Enterprise track record: banking, aviation, media, staffing, automotive", "B2B model: fractional architecture, platform builds, FinOps engagements"],
     },
   },
+  caseFlows: {
+    "finops-automation": {
+      alt: "How cost data flows from the clouds to the teams",
+      stages: [
+        { name: "Sources", nodes: ["GCP, AWS and Azure billing APIs", "CloudHealth"] },
+        { name: "Automation", nodes: ["Scheduled Python jobs", "CloudBees CI/CD"] },
+        { name: "Control", nodes: ["Auto-tagging", "Automated chargeback"] },
+        { name: "Visibility", nodes: ["Executive dashboards", "Cost per team"] },
+      ],
+      facts: [
+        { value: "~30%", label: "of cloud waste removed" },
+        { value: "12", label: "platform teams on one tagging taxonomy" },
+        { value: "3", label: "clouds covered: GCP, AWS and Azure" },
+      ],
+    },
+    "bigdata-platform": {
+      alt: "How events become self-serve analytics",
+      stages: [
+        { name: "Ingestion", nodes: ["Massive event streams"] },
+        { name: "Processing", nodes: ["Apache Beam", "Dataflow"] },
+        { name: "Warehouse", nodes: ["BigQuery", "Curated views"] },
+        { name: "Access", nodes: ["App Engine services", "React front end"] },
+      ],
+    },
+    "banking-cloud": {
+      alt: "How regulated workloads are isolated and observed",
+      stages: [
+        { name: "Clouds", nodes: ["GCP and AWS", "Azure and OCI"] },
+        { name: "Isolation", nodes: ["VPC network design", "PII data controls"] },
+        { name: "Observability", nodes: ["New Relic", "Audit-ready dashboards"] },
+        { name: "Response", nodes: ["PagerDuty and StackStorm", "24/7 on-call"] },
+      ],
+    },
+  },
   caseStudies: {
+    measuredResult: "Measured result",
     title: "Case Studies",
     subtitle: "Real engagements, real numbers — the outcomes behind the résumé.",
     breadcrumbHome: "Home",

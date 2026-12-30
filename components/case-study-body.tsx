@@ -4,6 +4,7 @@ import Link from "next/link";
 import { m } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Reveal } from "@/components/reveal";
+import { ArchitectureFlow } from "@/components/architecture-flow";
 import { projects } from "@/lib/site-config";
 import { blogPosts, DOMAIN_ACCENT_CLASS } from "@/lib/blog-posts";
 import { useI18n } from "@/lib/i18n";
@@ -25,17 +26,18 @@ export function CaseStudyBody({ project: p }: { project: Project }) {
   const outcome = tr?.outcome ?? p.outcome;
   const lessons = tr?.lessons ?? p.lessons;
   const metricLabel = tr?.metricLabel ?? p.metricLabel;
+  const facts = t.caseFlows[p.id]?.facts;
   const relatedPost = blogPosts.find((post) => post.relatedCaseStudyId === p.id);
 
   return (
-    <article>
+    <article className={`accent-${p.accent}`}>
       <nav aria-label="Breadcrumb" className="mb-8 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
         <Link href="/" className="transition-colors hover:text-[var(--color-fg)]">{t.palette.home}</Link>
         <span className="mx-2">/</span>
         <Link href="/case-studies" className="transition-colors hover:text-[var(--color-fg)]">{t.caseStudies.title}</Link>
       </nav>
       <Reveal>
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-blue)]">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
           {category}
         </span>
         <h1 className="font-display mt-4 text-[clamp(2rem,4vw+0.5rem,3.25rem)] leading-[1.1] text-[var(--color-fg)] [text-wrap:balance]">
@@ -48,7 +50,7 @@ export function CaseStudyBody({ project: p }: { project: Project }) {
 
       <Reveal delay={0.05}>
         <div className="mt-10 flex items-baseline gap-4 border-y border-[var(--color-hairline)] py-6">
-          <p className="font-display text-6xl text-[var(--color-fg)]">{p.metric}</p>
+          <p className="font-display text-6xl text-accent">{p.metric}</p>
           <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
             {metricLabel}
           </p>
@@ -56,28 +58,36 @@ export function CaseStudyBody({ project: p }: { project: Project }) {
       </Reveal>
 
       <Reveal delay={0.1}>
-        <div className="mt-10 grid gap-8 sm:grid-cols-2">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
-              {t.labels.problem}
-            </p>
-            <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-fg-muted)]">{problem}</p>
-          </div>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
-              {t.labels.architecture}
-            </p>
-            <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-fg-muted)]">{architecture}</p>
-          </div>
-        </div>
+        <section className="mt-12">
+          <h2 className="text-xl font-medium text-[var(--color-fg)]">{t.labels.problem}</h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--color-fg-muted)]">{problem}</p>
+        </section>
+      </Reveal>
+
+      <Reveal delay={0.1}>
+        <section className="mt-12">
+          <h2 className="text-xl font-medium text-[var(--color-fg)]">{t.labels.architecture}</h2>
+          <p className="mb-6 mt-3 max-w-2xl text-base leading-relaxed text-[var(--color-fg-muted)]">{architecture}</p>
+          <ArchitectureFlow projectId={p.id} />
+        </section>
       </Reveal>
 
       <Reveal delay={0.15}>
-        <div className="mt-10 border-t border-[var(--color-hairline)] pt-6">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-ok)]">
-            {t.labels.businessResult}
-          </p>
-          <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-fg)]">{outcome}</p>
+        <section className="mt-12 border-t border-[var(--color-hairline)] pt-8">
+          <h2 className="text-xl font-medium text-[var(--color-fg)]">
+            {facts ? t.caseStudies.measuredResult : t.labels.businessResult}
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--color-fg)]">{outcome}</p>
+          {facts && (
+            <dl className="mt-6 grid gap-6 sm:grid-cols-3">
+              {facts.map((fact) => (
+                <div key={fact.label} className="flex flex-col">
+                  <dt className="order-2 mt-1 text-sm leading-snug text-[var(--color-fg-muted)]">{fact.label}</dt>
+                  <dd className="font-display text-4xl text-accent">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             {impact.map((it) => (
               <li key={it} className="flex items-center gap-2 text-sm text-[var(--color-fg-muted)]">
@@ -86,7 +96,7 @@ export function CaseStudyBody({ project: p }: { project: Project }) {
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       </Reveal>
 
       {lessons && (

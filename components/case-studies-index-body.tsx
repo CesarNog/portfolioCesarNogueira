@@ -4,6 +4,7 @@ import Link from "next/link";
 import { m } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Reveal } from "@/components/reveal";
+import { ArchitectureFlowSummary } from "@/components/architecture-flow";
 import { projects } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
 import { cardHover } from "@/lib/motion";
@@ -34,22 +35,25 @@ export function CaseStudiesIndexBody() {
             <Link href={`/case-studies/${p.id}`} className="block">
               <m.article
                 whileHover={reduce ? undefined : cardHover}
-                className="panel card-shine card-glow grid gap-6 rounded-xl p-6 sm:grid-cols-[auto_1fr] sm:items-center sm:p-8"
+                className={`accent-${p.accent} panel card-shine card-glow grid gap-6 rounded-xl p-6 sm:grid-cols-[9rem_1fr] sm:items-center sm:p-8`}
               >
                 <div className="text-left sm:text-center">
-                  <p className="font-display text-4xl text-[var(--color-fg)]">{p.metric}</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
+                  <p className="font-display text-4xl text-accent">{p.metric}</p>
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
                     {metricLabel}
                   </p>
                 </div>
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-blue)]">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
                     {category}
                   </span>
                   <h2 className="mt-2 text-lg font-medium text-[var(--color-fg)]">{title}</h2>
                   <p className="mt-1 font-mono text-xs text-[var(--color-fg-subtle)]">{client}</p>
                   <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-fg-muted)]">{outcome}</p>
-                  <span className="mt-3 inline-block text-sm font-medium text-[var(--color-blue)]">
+                  <div className="mt-4">
+                    <ArchitectureFlowSummary projectId={p.id} />
+                  </div>
+                  <span className="mt-3 inline-block text-sm font-medium text-accent">
                     {t.caseStudies.readFull}
                   </span>
                 </div>

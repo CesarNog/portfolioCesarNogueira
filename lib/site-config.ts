@@ -261,6 +261,7 @@ export const galaxyGroups: Record<string, { label: string; accent: string }> = {
 export const projects = [
   {
     id: "finops-automation",
+    accent: "orange",
     category: "FinOps & Cost Optimization",
     title: "Enterprise FinOps Automation Platform",
     metaTitle: "Enterprise FinOps Automation — Case Study · César Nogueira",
@@ -281,6 +282,7 @@ export const projects = [
   },
   {
     id: "bigdata-platform",
+    accent: "cyan",
     category: "Data Platform Engineering",
     title: "Big Data Analytics Platform",
     metaTitle: "Big Data Analytics Platform — Case Study · César Nogueira",
@@ -301,6 +303,7 @@ export const projects = [
   },
   {
     id: "banking-cloud",
+    accent: "blue",
     category: "Platform Modernization",
     title: "Multi-Cloud for Banking & Aviation",
     metaTitle: "Multi-Cloud Banking & Aviation — Case Study · César Nogueira",

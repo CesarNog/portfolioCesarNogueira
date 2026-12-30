@@ -580,7 +580,42 @@ export const fr: Dict = {
       "consultant": ["Fondateur et principal d'UP2CLOUD — conseil cloud B2B (2022–présent)", "Livraison internationale : Portugal, Espagne, Pays-Bas, Royaume-Uni, Brésil, clients US", "Références entreprise : banque, aviation, médias, staffing, automobile", "Modèle B2B : architecture fractionnée, construction de plateformes, missions FinOps"],
     },
   },
+  caseFlows: {
+    "finops-automation": {
+      alt: "Comment les données de coût vont des clouds aux équipes",
+      stages: [
+        { name: "Sources", nodes: ["Billing APIs de GCP, AWS et Azure", "CloudHealth"] },
+        { name: "Automatisation", nodes: ["Jobs Python planifiés", "CloudBees CI/CD"] },
+        { name: "Contrôle", nodes: ["Auto-tagging", "Chargeback automatisé"] },
+        { name: "Visibilité", nodes: ["Dashboards de direction", "Coût par équipe"] },
+      ],
+      facts: [
+        { value: "~30 %", label: "du gaspillage cloud éliminé" },
+        { value: "12", label: "équipes plateforme sur une seule taxonomie de tagging" },
+        { value: "3", label: "clouds couverts : GCP, AWS et Azure" },
+      ],
+    },
+    "bigdata-platform": {
+      alt: "Comment les événements deviennent des analyses en self-service",
+      stages: [
+        { name: "Ingestion", nodes: ["Flux d'événements massifs"] },
+        { name: "Traitement", nodes: ["Apache Beam", "Dataflow"] },
+        { name: "Entrepôt", nodes: ["BigQuery", "Vues préparées"] },
+        { name: "Accès", nodes: ["Services App Engine", "Front end React"] },
+      ],
+    },
+    "banking-cloud": {
+      alt: "Comment les workloads réglementés sont isolés et observés",
+      stages: [
+        { name: "Clouds", nodes: ["GCP et AWS", "Azure et OCI"] },
+        { name: "Isolation", nodes: ["Architecture réseau VPC", "Contrôles des données PII"] },
+        { name: "Observabilité", nodes: ["New Relic", "Dashboards prêts pour l'audit"] },
+        { name: "Réponse", nodes: ["PagerDuty et StackStorm", "Astreinte 24/7"] },
+      ],
+    },
+  },
   caseStudies: {
+    measuredResult: "Résultat mesuré",
     title: "Études de Cas",
     subtitle: "Missions réelles, chiffres réels — les résultats derrière le CV.",
     breadcrumbHome: "Accueil",
