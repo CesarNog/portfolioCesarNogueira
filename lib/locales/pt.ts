@@ -535,7 +535,42 @@ export const pt: Dict = {
       "consultant": ["Fundador e principal da UP2CLOUD — consultoria cloud B2B (2022–presente)", "Entrega internacional: Portugal, Espanha, Holanda, UK, Brasil, clientes dos EUA", "Histórico enterprise: bancos, aviação, mídia, recrutamento, automotivo", "Modelo B2B: arquitetura fracionada, construção de plataformas, projetos FinOps"],
     },
   },
+  caseFlows: {
+    "finops-automation": {
+      alt: "Como os dados de custo vão das clouds até os times",
+      stages: [
+        { name: "Fontes", nodes: ["Billing APIs de GCP, AWS e Azure", "CloudHealth"] },
+        { name: "Automação", nodes: ["Jobs Python agendados", "CloudBees CI/CD"] },
+        { name: "Controle", nodes: ["Auto-tagging", "Chargeback automatizado"] },
+        { name: "Visibilidade", nodes: ["Dashboards executivos", "Custo por time"] },
+      ],
+      facts: [
+        { value: "~30%", label: "do desperdício cloud removido" },
+        { value: "12", label: "times de plataforma em uma única taxonomia de tagging" },
+        { value: "3", label: "clouds cobertas: GCP, AWS e Azure" },
+      ],
+    },
+    "bigdata-platform": {
+      alt: "Como eventos viram analytics self-service",
+      stages: [
+        { name: "Ingestão", nodes: ["Grandes fluxos de eventos"] },
+        { name: "Processamento", nodes: ["Apache Beam", "Dataflow"] },
+        { name: "Warehouse", nodes: ["BigQuery", "Views curadas"] },
+        { name: "Acesso", nodes: ["Serviços App Engine", "Front end em React"] },
+      ],
+    },
+    "banking-cloud": {
+      alt: "Como workloads regulados são isolados e observados",
+      stages: [
+        { name: "Clouds", nodes: ["GCP e AWS", "Azure e OCI"] },
+        { name: "Isolamento", nodes: ["Design de rede VPC", "Controles de dados PII"] },
+        { name: "Observability", nodes: ["New Relic", "Dashboards prontos para auditoria"] },
+        { name: "Resposta", nodes: ["PagerDuty e StackStorm", "On-call 24/7"] },
+      ],
+    },
+  },
   caseStudies: {
+    measuredResult: "Resultado medido",
     title: "Estudos de Caso",
     subtitle: "Projetos reais, números reais — os resultados por trás do currículo.",
     breadcrumbHome: "Início",

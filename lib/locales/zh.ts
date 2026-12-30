@@ -535,7 +535,42 @@ export const zh: Dict = {
       "consultant": ["UP2CLOUD 创始人兼主理人——B2B 云咨询（2022–至今）", "国际交付：葡萄牙、西班牙、荷兰、英国、巴西、美国客户", "企业履历：银行、航空、媒体、人力资源、汽车", "B2B 模式：部分架构服务、平台构建、FinOps 项目"],
     },
   },
+  caseFlows: {
+    "finops-automation": {
+      alt: "成本数据如何从各云流向团队",
+      stages: [
+        { name: "数据源", nodes: ["GCP、AWS 和 Azure billing APIs", "CloudHealth"] },
+        { name: "自动化", nodes: ["定时 Python 任务", "CloudBees CI/CD"] },
+        { name: "管控", nodes: ["自动打标签", "自动化 chargeback"] },
+        { name: "可见性", nodes: ["管理层仪表盘", "按团队核算成本"] },
+      ],
+      facts: [
+        { value: "~30%", label: "的云浪费被消除" },
+        { value: "12", label: "个平台团队采用同一套标签分类体系" },
+        { value: "3", label: "个云平台：GCP、AWS 和 Azure" },
+      ],
+    },
+    "bigdata-platform": {
+      alt: "事件如何变为自助分析",
+      stages: [
+        { name: "采集", nodes: ["海量事件流"] },
+        { name: "处理", nodes: ["Apache Beam", "Dataflow"] },
+        { name: "数据仓库", nodes: ["BigQuery", "精选视图"] },
+        { name: "访问", nodes: ["App Engine 服务", "React 前端"] },
+      ],
+    },
+    "banking-cloud": {
+      alt: "受监管工作负载如何隔离与观测",
+      stages: [
+        { name: "云平台", nodes: ["GCP 和 AWS", "Azure 和 OCI"] },
+        { name: "隔离", nodes: ["VPC 网络设计", "PII 数据管控"] },
+        { name: "可观测性", nodes: ["New Relic", "可供审计的仪表盘"] },
+        { name: "响应", nodes: ["PagerDuty 和 StackStorm", "24/7 值班"] },
+      ],
+    },
+  },
   caseStudies: {
+    measuredResult: "量化成果",
     title: "案例研究",
     subtitle: "真实项目，真实数据 —— 简历背后的成果。",
     breadcrumbHome: "首页",

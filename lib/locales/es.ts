@@ -535,7 +535,42 @@ export const es: Dict = {
       "consultant": ["Fundador y principal de UP2CLOUD — consultoría cloud B2B (2022–presente)", "Entrega internacional: Portugal, España, Países Bajos, UK, Brasil, clientes de EE.UU.", "Historial enterprise: banca, aviación, medios, staffing, automoción", "Modelo B2B: arquitectura fraccionada, construcción de plataformas, proyectos FinOps"],
     },
   },
+  caseFlows: {
+    "finops-automation": {
+      alt: "Cómo llegan los datos de coste desde las clouds hasta los equipos",
+      stages: [
+        { name: "Fuentes", nodes: ["Billing APIs de GCP, AWS y Azure", "CloudHealth"] },
+        { name: "Automatización", nodes: ["Jobs de Python programados", "CloudBees CI/CD"] },
+        { name: "Control", nodes: ["Auto-tagging", "Chargeback automatizado"] },
+        { name: "Visibilidad", nodes: ["Dashboards ejecutivos", "Coste por equipo"] },
+      ],
+      facts: [
+        { value: "~30%", label: "del desperdicio cloud eliminado" },
+        { value: "12", label: "equipos de plataforma con una única taxonomía de tagging" },
+        { value: "3", label: "clouds cubiertas: GCP, AWS y Azure" },
+      ],
+    },
+    "bigdata-platform": {
+      alt: "Cómo los eventos se convierten en analítica self-service",
+      stages: [
+        { name: "Ingesta", nodes: ["Flujos masivos de eventos"] },
+        { name: "Procesamiento", nodes: ["Apache Beam", "Dataflow"] },
+        { name: "Warehouse", nodes: ["BigQuery", "Vistas curadas"] },
+        { name: "Acceso", nodes: ["Servicios de App Engine", "Front end en React"] },
+      ],
+    },
+    "banking-cloud": {
+      alt: "Cómo se aíslan y observan las cargas reguladas",
+      stages: [
+        { name: "Clouds", nodes: ["GCP y AWS", "Azure y OCI"] },
+        { name: "Aislamiento", nodes: ["Diseño de red VPC", "Controles de datos PII"] },
+        { name: "Observabilidad", nodes: ["New Relic", "Dashboards listos para auditoría"] },
+        { name: "Respuesta", nodes: ["PagerDuty y StackStorm", "On-call 24/7"] },
+      ],
+    },
+  },
   caseStudies: {
+    measuredResult: "Resultado medido",
     title: "Casos de Éxito",
     subtitle: "Proyectos reales, números reales — los resultados detrás del currículum.",
     breadcrumbHome: "Inicio",

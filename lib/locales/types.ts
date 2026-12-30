@@ -253,7 +253,13 @@ export type Dict = {
     tabAIChat: string;
     roleStrengths: Record<string, readonly string[]>;
   };
+  caseFlows: Record<string, {
+    alt: string;
+    stages: { name: string; nodes: string[] }[];
+    facts?: { value: string; label: string }[];
+  }>;
   caseStudies: {
+    measuredResult: string;
     title: string;
     subtitle: string;
     breadcrumbHome: string;
