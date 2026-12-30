@@ -27,7 +27,7 @@ function CopyEndpoint() {
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-[var(--color-ok)]/25 bg-[var(--color-ok)]/[0.04] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
           {t.connect.endpointLabel}
         </p>
         <p className="mt-1 truncate font-mono text-sm text-[var(--color-ok)] sm:text-base">{MCP_URL}</p>
@@ -62,7 +62,7 @@ function PromptChip({ text }: { text: string }) {
         type="button"
         onClick={onCopy}
         aria-label={t.connect.copyPrompt}
-        className="shrink-0 rounded-md border border-[var(--color-hairline-strong)] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-subtle)] transition-colors hover:border-[var(--color-blue)]/50 hover:text-[var(--color-blue)]"
+        className="shrink-0 rounded-md border border-[var(--color-hairline-strong)] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)] transition-colors hover:border-[var(--color-blue)]/50 hover:text-[var(--color-blue)]"
       >
         {copied ? t.connect.copied : t.connect.copy}
       </button>
@@ -137,7 +137,7 @@ export function ConnectBody() {
         {clients.map((client, i) => (
           <m.div key={i} {...enter(0.1 + i * 0.06)}>
             <SpotlightCard className="panel card-shine card-glow rounded-xl p-6">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
                 {String(i + 1).padStart(2, "0")}
               </p>
               <h2 className="mt-2 text-lg font-medium text-[var(--color-fg)]">{client.name}</h2>
