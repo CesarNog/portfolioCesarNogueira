@@ -133,10 +133,11 @@ export function IdentityConsole() {
         parallaxY.set(0);
       }}
     >
-      {/* Mobile: portrait as background, content on top */}
-      <div className="absolute inset-0 -z-10 lg:hidden" aria-hidden>
+      {/* Mobile: portrait in the upper part, fading out before the copy starts,
+          so the face stays visible and the text sits on a solid surface. */}
+      <div className="absolute inset-x-0 top-0 -z-10 h-[58%] lg:hidden" aria-hidden>
         <PortraitMatrix src="/portrait-bust.webp" alt={siteConfig.name} className="h-full w-full" focusY={0.5} />
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-surface-0)]/10 via-[var(--color-surface-0)]/60 to-[var(--color-surface-0)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_40%,color-mix(in_oklab,var(--color-surface-0)_88%,transparent)_64%,var(--color-surface-0)_88%)]" />
       </div>
 
       {/* Cursor spotlight — follows mouse, GPU-only via motion values */}
@@ -156,13 +157,13 @@ export function IdentityConsole() {
           <div className="px-6 lg:pl-8 xl:pl-16">
             <div className="max-w-[520px]">
               {/* Availability badge — live timestamp micro-signal */}
-              <m.div {...enter(DELAYS.badge)} className="mb-5 flex items-center gap-2.5 pl-1">
+              <m.div {...enter(DELAYS.badge)} className="mb-5 flex w-fit items-center gap-2.5 rounded-full bg-[var(--color-surface-0)]/90 px-3 py-1.5 lg:bg-transparent lg:px-1 lg:py-0">
                 <span className="status-dot" aria-hidden />
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-ok)]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-ok)] sm:tracking-[0.2em]">
                   {t.hero.available}
                 </span>
                 {lastActive && (
-                  <span className="font-mono text-[9px] text-[var(--color-ok)] tracking-wider hidden sm:inline" aria-hidden>
+                  <span className="font-mono text-[11px] text-[var(--color-ok)] tracking-wider hidden sm:inline" aria-hidden>
                     · {lastActive}
                   </span>
                 )}
@@ -185,10 +186,15 @@ export function IdentityConsole() {
                 </span>
               </m.h1>
 
-              {/* One-liner — mt-4 (was mt-6), slightly smaller + subtler */}
+              {/* Not animated: the role must be readable before (or without) JS. */}
+              <p className="mt-5 text-[1.0625rem] font-medium leading-[1.4] text-[var(--color-fg)] [text-wrap:balance] sm:text-lg">
+                {t.hero.roleLine}
+              </p>
+
+              {/* One-liner */}
               <m.p
                 {...enter(DELAYS.desc)}
-                className="mt-4 text-[0.9375rem] leading-[1.65] text-[var(--color-fg-subtle)]"
+                className="mt-3 text-[0.9375rem] leading-[1.65] text-[var(--color-fg-muted)]"
               >
                 {t.hero.desc}
               </m.p>

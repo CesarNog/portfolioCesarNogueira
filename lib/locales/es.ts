@@ -74,7 +74,6 @@ export const es: Dict = {
       { title: "Automatización y agentes", desc: "Operaciones con IA, detección de anomalías de coste y automatización de flujos de trabajo." },
     ],
     finopsPillars: ["Optimización de costes cloud", "Rightsizing de recursos", "Gobernanza y tagging", "Previsión", "Chargeback / Showback", "Automatización"],
-    finopsMetrics: ["Reducción media de desperdicio", "Cobertura de tagging", "Precisión de la previsión"],
     trustSignals: ["Años en cloud", "Proyectos cloud", "Certificaciones", "Proveedores cloud", "Desperdicio cloud eliminado", "Países atendidos"],
     industries: ["Banca", "Aviación", "Medios", "Recursos humanos", "Automoción", "Consultoría"],
     galaxyGroups: { cloud: "Plataformas Cloud", platform: "Plataforma y orquestación", cicd: "CI/CD & GitOps", data: "Ingeniería de datos", finops: "FinOps y observabilidad", code: "Ingeniería" },
@@ -101,7 +100,7 @@ export const es: Dict = {
   },
   hero: {
     available: "Disponible para consultoría global",
-    roleLine: "Cloud · DevOps · FinOps · Infraestructura de IA",
+    roleLine: "Principal Cloud Architect\u00a0· FinOps\u00a0· Ingeniería de Plataformas",
     desc: "10+ años construyendo infraestructura cloud para bancos, aerolíneas y empresas. Hago plataformas fiables, observables y que valen cada euro invertido.",
     chips: [
       "10+ años en cloud",
@@ -296,8 +295,6 @@ export const es: Dict = {
     verified: "verificadas",
     loadingGalaxy: "cargando galaxia…",
     operatingModel: "Modelo operativo",
-    finopsTrendDisclosure: "Tendencia ilustrativa · basada en una reducción real de ~30% en Randstad Digital (ventana de 11 meses)",
-    monthlyCostLabel: "Gasto mensual cloud · optimizado",
     filterAll: "Todos",
     filterEurope: "Europa",
     filterAmericas: "Américas",
@@ -389,6 +386,27 @@ export const es: Dict = {
       "¿Cesar ha liderado equipos o grandes iniciativas?",
       "¿Cesar está disponible para proyectos internacionales?",
     ],
+  },
+  finopsView: {
+    chartTitle: "De dónde sale un recorte de ~30% del desperdicio cloud",
+    scale: "Desperdicio cloud, antes = 100",
+    before: "Antes",
+    after: "Después",
+    chartAlt: "Gráfico de barras. El desperdicio cloud pasa de un índice de 100 antes del proyecto a unos 70 después. Los 30 puntos eliminados se muestran en cuatro partes iguales, una por palanca: rightsizing, commitments, limpieza de recursos inactivos y programación horaria. El reparto igual es ilustrativo.",
+    levers: [
+      { name: "Rightsizing", desc: "Redimensionar instancias sobreaprovisionadas a partir de una semana de datos de uso." },
+      { name: "Commitments", desc: "Cubrir el uso estable con savings plans, instancias reservadas y descuentos por uso comprometido." },
+      { name: "Limpieza de inactivos", desc: "Encontrar recursos que nadie usa, identificar a su responsable y eliminarlos." },
+      { name: "Programación horaria", desc: "Apagar los entornos de desarrollo fuera del horario laboral." },
+    ],
+    illustrative: "Reparto ilustrativo.",
+    disclosure: "El total de ~30% procede del proyecto en Randstad Digital. Las cuatro palancas se muestran en partes iguales porque la contribución de cada una no está publicada.",
+    phases: [
+      { name: "Inform", work: "Una taxonomía de tagging acordada por 12 equipos de plataforma, con informes de costes generados desde las billing APIs y CloudHealth." },
+      { name: "Optimize", work: "~30% del desperdicio cloud eliminado en un entorno multicuenta con GCP, AWS y Azure." },
+      { name: "Operate", work: "Chargeback automatizado y jobs de auto-tagging, entregados con CloudBees CI/CD." },
+    ],
+    loop: "Operate alimenta el siguiente ciclo de Inform: cada informe parte de las etiquetas que garantizó el anterior.",
   },
   story: {
     pullQuote: "Crecí en Brasil 🇧🇷. Me mudé a Europa. Llevo 10+ años construyendo infraestructura que no falla, para bancos, aerolíneas y empresas que no pueden permitirse que falle.",

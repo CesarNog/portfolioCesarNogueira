@@ -23,7 +23,7 @@ export const en: Dict = {
   },
   hero: {
     available: "Available for global consulting",
-    roleLine: "Cloud · DevOps · FinOps · AI Infrastructure",
+    roleLine: "Principal Cloud Architect\u00a0· FinOps\u00a0· Platform Engineering",
     desc: "10+ years building cloud infrastructure for banks, airlines, and enterprises. I make platforms reliable, observable, and worth every dollar spent on them.",
     chips: [
       "10+ years in cloud",
@@ -218,8 +218,6 @@ export const en: Dict = {
     verified: "verified",
     loadingGalaxy: "loading galaxy…",
     operatingModel: "Operating model",
-    finopsTrendDisclosure: "Illustrative trend · based on a real ~30% reduction at Randstad Digital (11-month window)",
-    monthlyCostLabel: "Monthly cloud spend · optimized",
     filterAll: "All",
     filterEurope: "Europe",
     filterAmericas: "Americas",
@@ -311,6 +309,27 @@ export const en: Dict = {
       "Has Cesar led teams or major initiatives?",
       "Is Cesar available for international projects?",
     ],
+  },
+  finopsView: {
+    chartTitle: "Where a ~30% cut in cloud waste comes from",
+    scale: "Cloud waste, before = 100",
+    before: "Before",
+    after: "After",
+    chartAlt: "Bar chart. Cloud waste goes from an index of 100 before the engagement to about 70 after. The 30 points removed are drawn as four equal parts, one per lever: rightsizing, commitments, idle cleanup and scheduling. The equal split is illustrative.",
+    levers: [
+      { name: "Rightsizing", desc: "Resize over-provisioned instances using a week of utilization data." },
+      { name: "Commitments", desc: "Cover steady usage with savings plans, reserved instances and committed-use discounts." },
+      { name: "Idle cleanup", desc: "Find resources nobody uses, trace them to an owner and remove them." },
+      { name: "Scheduling", desc: "Shut down dev environments outside working hours." },
+    ],
+    illustrative: "Illustrative split.",
+    disclosure: "The ~30% total comes from the Randstad Digital engagement. The four levers are drawn as equal parts because their individual shares are not published.",
+    phases: [
+      { name: "Inform", work: "One tagging taxonomy agreed by 12 platform teams, with cost reports built from billing APIs and CloudHealth." },
+      { name: "Optimize", work: "~30% of cloud waste removed across a multi-account GCP, AWS and Azure estate." },
+      { name: "Operate", work: "Automated chargeback and auto-tagging jobs, shipped through CloudBees CI/CD." },
+    ],
+    loop: "Operate feeds the next Inform cycle: every report starts from the tags the last one enforced.",
   },
   story: {
     pullQuote: "I grew up in Brazil 🇧🇷. Moved to Europe. Spent 10+ years building infrastructure that doesn't fail, for banks, airlines, and enterprises that can't afford for it to.",

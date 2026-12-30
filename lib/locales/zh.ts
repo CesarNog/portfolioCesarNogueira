@@ -74,7 +74,6 @@ export const zh: Dict = {
       { title: "自动化与智能体", desc: "AI 驱动的运维、成本异常检测与工作流自动化。" },
     ],
     finopsPillars: ["云成本优化", "资源规格优化", "治理与标签", "预测", "Chargeback / Showback", "自动化"],
-    finopsMetrics: ["平均浪费降幅", "标签覆盖率", "预测准确度"],
     trustSignals: ["年云经验", "云项目", "认证", "云服务商", "消除的云浪费", "服务国家"],
     industries: ["银行", "航空", "媒体", "人力资源", "汽车", "咨询"],
     galaxyGroups: { cloud: "云平台", platform: "平台与编排", cicd: "CI/CD 与 GitOps", data: "数据工程", finops: "FinOps 与可观测性", code: "工程" },
@@ -101,7 +100,7 @@ export const zh: Dict = {
   },
   hero: {
     available: "可提供全球咨询服务",
-    roleLine: "Cloud · DevOps · FinOps · AI基础设施",
+    roleLine: "首席云架构师\u00a0· FinOps\u00a0· 平台工程",
     desc: "10年以上为银行、航空公司和企业构建云基础设施。我构建可靠、可观测、物有所值的平台。",
     chips: [
       "10年以上云经验",
@@ -296,8 +295,6 @@ export const zh: Dict = {
     verified: "已验证",
     loadingGalaxy: "加载星系中…",
     operatingModel: "运营模型",
-    finopsTrendDisclosure: "示意性趋势 · 基于Randstad Digital实际降低约30%的成本（11个月窗口期）",
-    monthlyCostLabel: "每月云支出 · 已优化",
     filterAll: "全部",
     filterEurope: "欧洲",
     filterAmericas: "美洲",
@@ -389,6 +386,27 @@ export const zh: Dict = {
       "Cesar是否领导过团队或重大项目？",
       "Cesar是否可接受国际项目？",
     ],
+  },
+  finopsView: {
+    chartTitle: "约 30% 的云浪费削减从何而来",
+    scale: "云浪费，优化前 = 100",
+    before: "优化前",
+    after: "优化后",
+    chartAlt: "条形图。云浪费指数从项目前的 100 降至约 70。削减的 30 点按四个等份绘制，每份对应一个手段：规格优化、承诺折扣、闲置清理和定时启停。等份划分仅为示意。",
+    levers: [
+      { name: "规格优化", desc: "根据一周的利用率数据，调整过度配置的实例。" },
+      { name: "承诺折扣", desc: "用 savings plans、预留实例和承诺使用折扣覆盖稳定用量。" },
+      { name: "闲置清理", desc: "找出无人使用的资源，确认负责人后将其移除。" },
+      { name: "定时启停", desc: "在非工作时间关闭开发环境。" },
+    ],
+    illustrative: "示意性划分。",
+    disclosure: "约 30% 的总降幅来自 Randstad Digital 项目。四个手段按等份绘制，因为各自的占比未公开。",
+    phases: [
+      { name: "Inform", work: "12 个平台团队统一采用一套标签分类体系，并基于 billing APIs 和 CloudHealth 生成成本报告。" },
+      { name: "Optimize", work: "在 GCP、AWS 和 Azure 的多账户环境中消除约 30% 的云浪费。" },
+      { name: "Operate", work: "自动化 chargeback 与自动打标签任务，通过 CloudBees CI/CD 交付。" },
+    ],
+    loop: "Operate 为下一轮 Inform 提供输入：每份报告都建立在上一轮落实的标签之上。",
   },
   story: {
     pullQuote: "我在巴西🇧🇷长大，后来移居欧洲。10年以上，我一直在构建不会故障的基础设施，为那些承受不起故障的银行、航空公司和企业。",

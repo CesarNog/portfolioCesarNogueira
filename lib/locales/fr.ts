@@ -74,7 +74,6 @@ export const fr: Dict = {
       { title: "Automatisation & agents", desc: "Opérations assistées par IA, détection d'anomalies de coût et automatisation des workflows." },
     ],
     finopsPillars: ["Optimisation des coûts cloud", "Rightsizing des ressources", "Gouvernance & tagging", "Prévision", "Chargeback / Showback", "Automatisation"],
-    finopsMetrics: ["Réduction moyenne du gaspillage", "Couverture du tagging", "Précision des prévisions"],
     trustSignals: ["Années dans le cloud", "Projets cloud", "Certifications", "Fournisseurs cloud", "Gaspillage cloud éliminé", "Pays servis"],
     industries: ["Banque", "Aviation", "Médias", "Ressources humaines", "Automobile", "Conseil"],
     galaxyGroups: { cloud: "Plateformes Cloud", platform: "Plateforme & orchestration", cicd: "CI/CD & GitOps", data: "Ingénierie des données", finops: "FinOps & observabilité", code: "Ingénierie" },
@@ -101,7 +100,7 @@ export const fr: Dict = {
   },
   hero: {
     available: "Disponible pour des missions de conseil",
-    roleLine: "Cloud · DevOps · FinOps · Infrastructure IA",
+    roleLine: "Principal Cloud Architect\u00a0· FinOps\u00a0· Ingénierie de Plateformes",
     desc: "10+ ans à construire l'infrastructure cloud pour des banques, des compagnies aériennes et des entreprises. Je construis des plateformes fiables, observables et qui valent chaque euro investi.",
     chips: [
       "10+ ans en cloud",
@@ -296,8 +295,6 @@ export const fr: Dict = {
     verified: "vérifiées",
     loadingGalaxy: "chargement de la galaxie…",
     operatingModel: "Modèle opérationnel",
-    finopsTrendDisclosure: "Tendance illustrative · basée sur une réduction réelle de ~30% chez Randstad Digital (fenêtre de 11 mois)",
-    monthlyCostLabel: "Dépenses cloud mensuelles · optimisées",
     filterAll: "Tous",
     filterEurope: "Europe",
     filterAmericas: "Amériques",
@@ -389,6 +386,27 @@ export const fr: Dict = {
       "Cesar a-t-il dirigé des équipes ou de grandes initiatives ?",
       "Cesar est-il disponible pour des projets internationaux ?",
     ],
+  },
+  finopsView: {
+    chartTitle: "D'où vient une baisse de ~30 % du gaspillage cloud",
+    scale: "Gaspillage cloud, avant = 100",
+    before: "Avant",
+    after: "Après",
+    chartAlt: "Graphique en barres. Le gaspillage cloud passe d'un indice de 100 avant la mission à environ 70 après. Les 30 points supprimés sont représentés en quatre parts égales, une par levier : rightsizing, engagements, nettoyage des ressources inactives et planification horaire. La répartition égale est illustrative.",
+    levers: [
+      { name: "Rightsizing", desc: "Redimensionner les instances surprovisionnées à partir d'une semaine de données d'utilisation." },
+      { name: "Engagements", desc: "Couvrir l'usage stable avec des savings plans, des instances réservées et des remises sur engagement d'utilisation." },
+      { name: "Nettoyage des inactifs", desc: "Trouver les ressources que personne n'utilise, identifier leur responsable et les supprimer." },
+      { name: "Planification horaire", desc: "Arrêter les environnements de développement en dehors des heures de travail." },
+    ],
+    illustrative: "Répartition illustrative.",
+    disclosure: "Le total de ~30 % provient de la mission chez Randstad Digital. Les quatre leviers sont représentés à parts égales, car la contribution de chacun n'est pas publiée.",
+    phases: [
+      { name: "Inform", work: "Une taxonomie de tagging adoptée par 12 équipes plateforme, avec des rapports de coûts issus des billing APIs et de CloudHealth." },
+      { name: "Optimize", work: "~30 % du gaspillage cloud éliminé dans un environnement multi-compte GCP, AWS et Azure." },
+      { name: "Operate", work: "Chargeback automatisé et jobs d'auto-tagging, livrés via CloudBees CI/CD." },
+    ],
+    loop: "Operate alimente le cycle Inform suivant : chaque rapport part des tags que le précédent a imposés.",
   },
   story: {
     pullQuote: "J'ai grandi au Brésil 🇧🇷. Je suis parti en Europe. 10+ ans à construire des infrastructures qui ne tombent pas en panne, pour des banques, des compagnies aériennes et des entreprises qui ne peuvent pas se le permettre.",

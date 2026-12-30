@@ -321,7 +321,7 @@ export const projects = [
   },
 ];
 
-/** FinOps dashboard metrics (illustrative of capability). */
+/** Copy for the levers and lifecycle phases lives in lib/locales (`finopsView`). */
 export const finops = {
   pillars: [
     "Cloud Cost Optimization",
@@ -331,11 +331,13 @@ export const finops = {
     "Chargeback / Showback",
     "Automation",
   ],
-  metrics: [
-    { label: "Avg. waste reduced", value: "28%", trend: "down", accent: "orange" },
-    { label: "Tagging coverage", value: "98%", trend: "up", accent: "cyan" },
-    { label: "Forecast accuracy", value: "±4%", trend: "flat", accent: "blue" },
-    { label: "Automated actions / mo", value: "1.2k", trend: "up", accent: "blue" },
+  /** Cloud waste after the Randstad Digital engagement, where before = 100. */
+  wasteIndex: { remaining: 70 },
+  /** FinOps lifecycle; `pillars` are indexes into the list above. */
+  lifecycle: [
+    { id: "inform", pillars: [2, 3] },
+    { id: "optimize", pillars: [0, 1] },
+    { id: "operate", pillars: [4, 5] },
   ],
 };
 
