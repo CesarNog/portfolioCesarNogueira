@@ -129,7 +129,7 @@ export function Certifications() {
                       <ProviderLogo group={cat.group} />
                     </div>
                     <span
-                      className="shrink-0 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
+                      className="shrink-0 rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider"
                       style={{ backgroundColor: `${accent.bg}18`, color: `color-mix(in oklab, ${accent.bg} 55%, var(--color-fg))` }}
                     >
                       {cat.items.length} {t.labels.verified}
@@ -137,7 +137,7 @@ export function Certifications() {
                   </div>
 
                   {/* Provider name */}
-                  <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
+                  <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
                     {cat.group}
                   </p>
 
@@ -158,7 +158,7 @@ export function Certifications() {
                           <span className="text-[14px] leading-snug text-[var(--color-fg)]">{it.name}</span>
                           {"note" in it && it.note && (
                             <span
-                              className="ml-2 rounded px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider"
+                              className="ml-2 rounded px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider"
                               style={{ backgroundColor: `${accent.bg}15`, color: `color-mix(in oklab, ${accent.bg} 55%, var(--color-fg))` }}
                             >
                               {it.note}

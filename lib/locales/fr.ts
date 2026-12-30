@@ -101,7 +101,7 @@ export const fr: Dict = {
   },
   hero: {
     available: "Disponible pour des missions de conseil",
-    roleLine: "Cloud · DevOps · FinOps · Infrastructure IA",
+    roleLine: "Principal Cloud Architect\u00a0· FinOps\u00a0· Ingénierie de Plateformes",
     desc: "10+ ans à construire l'infrastructure cloud pour des banques, des compagnies aériennes et des entreprises. Je construis des plateformes fiables, observables et qui valent chaque euro investi.",
     chips: [
       "10+ ans en cloud",

@@ -101,7 +101,7 @@ export const zh: Dict = {
   },
   hero: {
     available: "可提供全球咨询服务",
-    roleLine: "Cloud · DevOps · FinOps · AI基础设施",
+    roleLine: "首席云架构师\u00a0· FinOps\u00a0· 平台工程",
     desc: "10年以上为银行、航空公司和企业构建云基础设施。我构建可靠、可观测、物有所值的平台。",
     chips: [
       "10年以上云经验",

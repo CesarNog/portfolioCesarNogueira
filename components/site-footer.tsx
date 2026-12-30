@@ -66,7 +66,7 @@ export function SiteFooter() {
             nothing to be honest about since the stack is already fully
             documented in this repo's own CLAUDE.md — just surfacing it. */}
         <p className="font-mono text-[11px] text-[var(--color-fg-subtle)]">
-          {t.ui.builtWith} Next.js &middot; Tailwind CSS &middot; Motion &middot; Three.js
+          {t.ui.builtWith}{" "}Next.js &middot; Tailwind CSS &middot; Motion &middot; Three.js
         </p>
       </div>
     </footer>
