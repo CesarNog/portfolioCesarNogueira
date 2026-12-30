@@ -12,7 +12,6 @@ export type DomainContent = {
   presence: Record<string, { label: string; subtitle: string; context: string; period: string }>;
   aiCapabilities: { title: string; desc: string }[];
   finopsPillars: string[];
-  finopsMetrics: string[];
   trustSignals: string[];
   industries: string[];
   galaxyGroups: Record<string, string>;
@@ -122,8 +121,6 @@ export type Dict = {
     verified: string;
     loadingGalaxy: string;
     operatingModel: string;
-    finopsTrendDisclosure: string;
-    monthlyCostLabel: string;
     filterAll: string;
     filterEurope: string;
     filterAmericas: string;
@@ -132,6 +129,18 @@ export type Dict = {
     filterHybrid: string;
     region: string;
     deliveryType: string;
+  };
+  finopsView: {
+    chartTitle: string;
+    scale: string;
+    before: string;
+    after: string;
+    chartAlt: string;
+    levers: { name: string; desc: string }[];
+    illustrative: string;
+    disclosure: string;
+    phases: { name: string; work: string }[];
+    loop: string;
   };
   story: {
     pullQuote: string;
@@ -178,6 +187,16 @@ export type Dict = {
     lessons: string;
     metricLabel: string;
   }>;
+  goldenPath: {
+    loop: string;
+    toolsLabel: string;
+    note: string;
+    steps: { name: string; desc: string; link: string }[];
+  };
+  platformProduct: {
+    title: string;
+    items: { name: string; proof: string; link: string }[];
+  };
   capabilities: Array<{ area: string; level: string; note: string }>;
   scanner: {
     triggerLabel: string;

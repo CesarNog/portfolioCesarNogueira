@@ -589,12 +589,12 @@ export function IntroSequence() {
               ~76), which wraps to 2-3 lines at 360-430px with the full
               0.22em tracking and no width cap. Availability is repeated
               seconds later in IdentityConsole's badge, so it's dropped here
-              below `sm` (same `hidden sm:inline` pattern IdentityConsole
+              below `sm` (same `hidden sm:*` pattern IdentityConsole
               already uses for its own secondary timestamp) rather than left
               to wrap awkwardly on the narrowest phones. */}
-          <p className="mt-4 max-w-[min(90vw,30rem)] font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-fg-muted)] sm:tracking-[0.22em]">
+          <p className="mt-4 max-w-[min(90vw,34rem)] font-mono text-[13px] uppercase leading-[1.6] tracking-[0.1em] text-[var(--color-fg)] [text-wrap:balance] sm:tracking-[0.14em]">
             {t.hero.roleLine}
-            <span className="hidden text-[var(--color-ok)] sm:inline"> · {t.hero.available}</span>
+            <span className="mt-1 hidden text-[11px] text-[var(--color-ok)] sm:block">{t.hero.available}</span>
           </p>
         </div>
 
@@ -619,7 +619,7 @@ export function IntroSequence() {
           ref={scrollHintRef}
           className="absolute inset-x-0 bottom-[calc(6rem_+_env(safe-area-inset-bottom))] flex flex-col items-center gap-1.5 text-[var(--color-fg-subtle)] sm:bottom-[calc(2rem_+_env(safe-area-inset-bottom))] [@media(max-height:520px)]:bottom-[calc(1rem_+_env(safe-area-inset-bottom))]"
         >
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em]">{t.intro.scroll}</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em]">{t.intro.scroll}</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="animate-float">
             <polyline points="6 9 12 15 18 9" />
           </svg>

@@ -74,7 +74,6 @@ export const es: Dict = {
       { title: "Automatización y agentes", desc: "Operaciones con IA, detección de anomalías de coste y automatización de flujos de trabajo." },
     ],
     finopsPillars: ["Optimización de costes cloud", "Rightsizing de recursos", "Gobernanza y tagging", "Previsión", "Chargeback / Showback", "Automatización"],
-    finopsMetrics: ["Reducción media de desperdicio", "Cobertura de tagging", "Precisión de la previsión"],
     trustSignals: ["Años en cloud", "Proyectos cloud", "Certificaciones", "Proveedores cloud", "Desperdicio cloud eliminado", "Países atendidos"],
     industries: ["Banca", "Aviación", "Medios", "Recursos humanos", "Automoción", "Consultoría"],
     galaxyGroups: { cloud: "Plataformas Cloud", platform: "Plataforma y orquestación", cicd: "CI/CD & GitOps", data: "Ingeniería de datos", finops: "FinOps y observabilidad", code: "Ingeniería" },
@@ -101,7 +100,7 @@ export const es: Dict = {
   },
   hero: {
     available: "Disponible para consultoría global",
-    roleLine: "Cloud · DevOps · FinOps · Infraestructura de IA",
+    roleLine: "Principal Cloud Architect\u00a0· FinOps\u00a0· Ingeniería de Plataformas",
     desc: "10+ años construyendo infraestructura cloud para bancos, aerolíneas y empresas. Hago plataformas fiables, observables y que valen cada euro invertido.",
     chips: [
       "10+ años en cloud",
@@ -131,6 +130,12 @@ export const es: Dict = {
       title: "Tres proyectos. Tres problemas difíciles. Tres resultados.",
       intro:
         "Cada caso sigue el arco completo: el desafío, el enfoque, el resultado y lo que aprendí de él.",
+    },
+    "golden-path": {
+      label: "Ingeniería de Plataformas",
+      title: "Un golden path que termina en la factura",
+      intro:
+        "Del commit a producción por un único camino pavimentado. El último paso devuelve el coste al equipo responsable del cambio.",
     },
     capabilities: {
       label: "Profundidad Técnica",
@@ -290,8 +295,6 @@ export const es: Dict = {
     verified: "verificadas",
     loadingGalaxy: "cargando galaxia…",
     operatingModel: "Modelo operativo",
-    finopsTrendDisclosure: "Tendencia ilustrativa · basada en una reducción real de ~30% en Randstad Digital (ventana de 11 meses)",
-    monthlyCostLabel: "Gasto mensual cloud · optimizado",
     filterAll: "Todos",
     filterEurope: "Europa",
     filterAmericas: "Américas",
@@ -384,6 +387,27 @@ export const es: Dict = {
       "¿Cesar está disponible para proyectos internacionales?",
     ],
   },
+  finopsView: {
+    chartTitle: "De dónde sale un recorte de ~30% del desperdicio cloud",
+    scale: "Desperdicio cloud, antes = 100",
+    before: "Antes",
+    after: "Después",
+    chartAlt: "Gráfico de barras. El desperdicio cloud pasa de un índice de 100 antes del proyecto a unos 70 después. Los 30 puntos eliminados se muestran en cuatro partes iguales, una por palanca: rightsizing, commitments, limpieza de recursos inactivos y programación horaria. El reparto igual es ilustrativo.",
+    levers: [
+      { name: "Rightsizing", desc: "Redimensionar instancias sobreaprovisionadas a partir de una semana de datos de uso." },
+      { name: "Commitments", desc: "Cubrir el uso estable con savings plans, instancias reservadas y descuentos por uso comprometido." },
+      { name: "Limpieza de inactivos", desc: "Encontrar recursos que nadie usa, identificar a su responsable y eliminarlos." },
+      { name: "Programación horaria", desc: "Apagar los entornos de desarrollo fuera del horario laboral." },
+    ],
+    illustrative: "Reparto ilustrativo.",
+    disclosure: "El total de ~30% procede del proyecto en Randstad Digital. Las cuatro palancas se muestran en partes iguales porque la contribución de cada una no está publicada.",
+    phases: [
+      { name: "Inform", work: "Una taxonomía de tagging acordada por 12 equipos de plataforma, con informes de costes generados desde las billing APIs y CloudHealth." },
+      { name: "Optimize", work: "~30% del desperdicio cloud eliminado en un entorno multicuenta con GCP, AWS y Azure." },
+      { name: "Operate", work: "Chargeback automatizado y jobs de auto-tagging, entregados con CloudBees CI/CD." },
+    ],
+    loop: "Operate alimenta el siguiente ciclo de Inform: cada informe parte de las etiquetas que garantizó el anterior.",
+  },
   story: {
     pullQuote: "Crecí en Brasil 🇧🇷. Me mudé a Europa. Llevo 10+ años construyendo infraestructura que no falla, para bancos, aerolíneas y empresas que no pueden permitirse que falle.",
     p1: "Empecé en São Paulo, construyendo plataformas de datos y sistemas para grandes empresas. La infraestructura cloud me enganchó pronto: el reto de hacer sistemas distribuidos fiables, observables y eficientes en coste a escala. Eso se convirtió en mi carrera.",
@@ -427,6 +451,27 @@ export const es: Dict = {
       lessons: "En industrias reguladas, la observabilidad es prueba, no solo herramienta. Los dashboards listos para auditoría y las alertas automatizadas desde el primer día marcaron la diferencia entre pasar y reprobar las revisiones de cumplimiento.",
       metricLabel: "disponibilidad",
     },
+  },
+  goldenPath: {
+    loop: "El cost feedback orienta el siguiente commit",
+    toolsLabel: "Herramientas",
+    note: "Combinación de herramientas y prácticas de varios proyectos, no la plataforma de un único cliente.",
+    steps: [
+      { name: "Commit", desc: "Todo cambio empieza como un commit revisado. Policy-as-code y secretos centralizados mantienen los despliegues repetibles y auditables.", link: "Caso: multi-cloud para banca y aviación" },
+      { name: "CI/CD", desc: "Un pipeline compila, prueba y entrega. En Randstad Digital, los propios jobs de FinOps se entregaban con CloudBees.", link: "Caso: automatización de FinOps" },
+      { name: "IaC", desc: "Terraform y GitOps estandarizan el aprovisionamiento en GCP, AWS y Azure, con entornos reproducibles y revisables.", link: "Ver en la línea de tiempo de experiencia" },
+      { name: "Kubernetes", desc: "GKE en producción, con entrega automatizada mediante Jenkins y Spinnaker. La adopción llegó al formar a los equipos que heredaron los clústeres.", link: "Nota de campo: el clúster fue la parte fácil" },
+      { name: "Observability", desc: "Dashboards, alertas y on-call 24/7 para cargas reguladas de banca y aviación con un 99,9% de disponibilidad.", link: "Caso: multi-cloud para banca y aviación" },
+      { name: "Cost feedback", desc: "El gasto se etiqueta, se atribuye a un equipo y entra en el chargeback automáticamente. Cada equipo ve cuánto gasta antes de planificar el siguiente cambio.", link: "Caso: automatización de FinOps" },
+    ],
+  },
+  platformProduct: {
+    title: "La plataforma como producto",
+    items: [
+      { name: "Self-service", proof: "En CI&T, responsables de producto y editores consultaban BigQuery mediante vistas curadas, sin abrir un ticket ni esperar a un ingeniero.", link: "Caso: plataforma de big data" },
+      { name: "Guardrails", proof: "Policy-as-code en el pipeline, secretos en HashiCorp Vault y una taxonomía de tagging acordada por 12 equipos de plataforma.", link: "Caso: automatización de FinOps" },
+      { name: "Developer experience", proof: "120+ profesionales de Accenture Interactive formados hasta la certificación de Google Cloud, para que los equipos confiaran en los clústeres que heredaban.", link: "Nota de campo: el clúster fue la parte fácil" },
+    ],
   },
   capabilities: [
     { area: "Arquitectura Cloud",        level: "Principal",          note: "Multi-cloud en GCP, AWS, Azure y OCI para empresas reguladas." },

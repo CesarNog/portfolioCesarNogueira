@@ -324,7 +324,7 @@ export const projects = [
   },
 ];
 
-/** FinOps dashboard metrics (illustrative of capability). */
+/** Copy for the levers and lifecycle phases lives in lib/locales (`finopsView`). */
 export const finops = {
   pillars: [
     "Cloud Cost Optimization",
@@ -334,11 +334,13 @@ export const finops = {
     "Chargeback / Showback",
     "Automation",
   ],
-  metrics: [
-    { label: "Avg. waste reduced", value: "28%", trend: "down", accent: "orange" },
-    { label: "Tagging coverage", value: "98%", trend: "up", accent: "cyan" },
-    { label: "Forecast accuracy", value: "±4%", trend: "flat", accent: "blue" },
-    { label: "Automated actions / mo", value: "1.2k", trend: "up", accent: "blue" },
+  /** Cloud waste after the Randstad Digital engagement, where before = 100. */
+  wasteIndex: { remaining: 70 },
+  /** FinOps lifecycle; `pillars` are indexes into the list above. */
+  lifecycle: [
+    { id: "inform", pillars: [2, 3] },
+    { id: "optimize", pillars: [0, 1] },
+    { id: "operate", pillars: [4, 5] },
   ],
 };
 
@@ -347,6 +349,23 @@ export const aiCapabilities = [
   { title: "Platform Engineering for AI", desc: "Golden paths, GPU scheduling and reproducible ML infra." },
   { title: "Infrastructure for GenAI", desc: "Scalable, observable, cost-aware inference platforms." },
   { title: "Automation & Agents", desc: "AI-driven ops, cost anomaly detection and workflow automation." },
+];
+
+/** Golden path steps, in order. Copy lives in lib/locales (`goldenPath`). */
+export const goldenPath = [
+  { id: "commit", tools: ["OPA", "Checkov", "HashiCorp Vault"], href: "/case-studies/banking-cloud" },
+  { id: "cicd", tools: ["GitHub Actions", "GitLab CI", "CloudBees", "Jenkins", "Spinnaker"], href: "/case-studies/finops-automation" },
+  { id: "iac", tools: ["Terraform", "Terragrunt", "Ansible"], href: "/#experience" },
+  { id: "kubernetes", tools: ["GKE", "EKS", "AKS", "Helm", "Argo CD"], href: "/blog/platform-adoption-is-a-training-problem" },
+  { id: "observability", tools: ["New Relic", "Grafana", "Prometheus", "PagerDuty", "StackStorm"], href: "/case-studies/banking-cloud" },
+  { id: "cost", tools: ["CloudHealth", "Cloud Billing APIs", "BigQuery", "Python"], href: "/case-studies/finops-automation" },
+];
+
+/** Platform-as-a-product proof points. Copy lives in lib/locales (`platformProduct`). */
+export const platformProduct = [
+  { id: "self-service", href: "/case-studies/bigdata-platform" },
+  { id: "guardrails", href: "/case-studies/finops-automation" },
+  { id: "developer-experience", href: "/blog/platform-adoption-is-a-training-problem" },
 ];
 
 export const testimonials = [
