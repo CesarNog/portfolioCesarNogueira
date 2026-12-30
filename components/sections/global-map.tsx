@@ -12,7 +12,7 @@ const MapChart = dynamic(() => import("@/components/map/world-map-chart"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full min-h-[380px] items-center justify-center">
-      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-fg-subtle)]">
+      <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-fg-subtle)]">
         loading…
       </span>
     </div>
@@ -70,7 +70,7 @@ export function GlobalMap() {
           <div className="flex flex-wrap items-center gap-4 border-b border-[var(--color-hairline)] px-4 py-2.5">
             {/* Region filter */}
             <div className="flex items-center gap-1">
-              <span className="mr-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
+              <span className="mr-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
                 {t.labels.region}
               </span>
               {(["all", "europe", "americas"] as Region[]).map((v) => {
@@ -99,7 +99,7 @@ export function GlobalMap() {
 
             {/* Type filter — Remote / On-site only (per spec) */}
             <div className="flex items-center gap-1">
-              <span className="mr-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
+              <span className="mr-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
                 {t.labels.deliveryType}
               </span>
               {(["Remote", "On-site"] as const).map((v) => {
@@ -151,10 +151,10 @@ export function GlobalMap() {
                 className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: markerColor(activeMarker) }}
               />
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
                 {activeMarker.hub ? t.labels.homeBase : typeLabel[activeMarker.deliveryType]}
               </span>
-              <span className="ml-auto font-mono text-[10px] text-[var(--color-fg-subtle)]">
+              <span className="ml-auto font-mono text-[11px] text-[var(--color-fg-subtle)]">
                 {activeMarker.period}
               </span>
             </div>
@@ -169,7 +169,7 @@ export function GlobalMap() {
               {activeMarker.context}
             </p>
             <p
-              className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em]"
+              className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em]"
               style={{ color: markerColor(activeMarker) }}
             >
               {activeMarker.subtitle}
@@ -208,7 +208,7 @@ export function GlobalMap() {
                   >
                     {marker.label}
                   </span>
-                  <span className="shrink-0 font-mono text-[10px] text-[var(--color-fg-subtle)]">
+                  <span className="shrink-0 font-mono text-[11px] text-[var(--color-fg-subtle)]">
                     {marker.period}
                   </span>
                 </button>
@@ -226,7 +226,7 @@ export function GlobalMap() {
             ].map(({ label, color }) => (
               <span
                 key={label}
-                className="flex items-center gap-1.5 font-mono text-[10px] text-[var(--color-fg-subtle)]"
+                className="flex items-center gap-1.5 font-mono text-[11px] text-[var(--color-fg-subtle)]"
               >
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
                 {label}

@@ -23,7 +23,7 @@ export const en: Dict = {
   },
   hero: {
     available: "Available for global consulting",
-    roleLine: "Cloud · DevOps · FinOps · AI Infrastructure",
+    roleLine: "Principal Cloud Architect\u00a0· FinOps\u00a0· Platform Engineering",
     desc: "10+ years building cloud infrastructure for banks, airlines, and enterprises. I make platforms reliable, observable, and worth every dollar spent on them.",
     chips: [
       "10+ years in cloud",

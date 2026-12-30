@@ -87,7 +87,7 @@ export function ExperienceTimeline() {
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <p className="text-sm text-[var(--color-blue)]">{job.role}</p>
                       {job.leadership && (
-                        <span className="rounded border border-[var(--color-hairline-strong)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-muted)]">
+                        <span className="rounded border border-[var(--color-hairline-strong)] px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-muted)]">
                           {t.labels.leadership}
                         </span>
                       )}

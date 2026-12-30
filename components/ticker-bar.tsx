@@ -34,7 +34,7 @@ export function TickerBar({ position = "fixed" }: { position?: "fixed" | "static
         {loop.map((item, i) => (
           <span
             key={i}
-            className="flex shrink-0 items-center gap-6 whitespace-nowrap px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-fg-subtle)]"
+            className="flex shrink-0 items-center gap-6 whitespace-nowrap px-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-fg-subtle)]"
           >
             {item}
             <span className="text-[var(--color-blue)]">✦</span>

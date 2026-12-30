@@ -100,7 +100,7 @@ export const pt: Dict = {
   },
   hero: {
     available: "Disponível para consultoria global",
-    roleLine: "Cloud · DevOps · FinOps · Infraestrutura de IA",
+    roleLine: "Principal Cloud Architect\u00a0· FinOps\u00a0· Engenharia de Plataformas",
     desc: "10+ anos construindo infraestrutura cloud para bancos, companhias aéreas e empresas. Faço plataformas confiáveis, observáveis e que valem cada euro investido.",
     chips: [
       "10+ anos em cloud",
